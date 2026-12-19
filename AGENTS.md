@@ -11,7 +11,7 @@ Koyverse, Converse Türkiye'nin sayfa yapısını ve alışveriş akışlarını
 - Nuxt 3 ve Vue 3 (Nuxt 4'e yükseltilmez)
 - TypeScript, strict mod
 - Pinia: global durum
-- Express ve yerel JSON dosyaları: katalog verisi (`server-api/`)
+- Express ve yerel JSON dosyaları: katalog verisi (`api/`)
 - Firebase Auth ve Firestore: kullanıcıya özel veri
 - ESLint ve Prettier
 
@@ -39,7 +39,7 @@ Koyverse, Converse Türkiye'nin sayfa yapısını ve alışveriş akışlarını
 
 - Bileşenler `<script setup lang="ts">` ile yazılır; Options API kullanılmaz.
 - `any` yasaktır. Bilinmeyen veri `unknown` ile alınır ve daraltılır.
-- Ortak tipler `types/` klasöründe tutulur.
+- Ortak tipler `types/` klasöründe tutulur; API ve ön yüz aynı tipleri kullanır.
 - Prop ve emit tanımları tiplidir.
 
 ## Veri ve render
@@ -63,7 +63,8 @@ Koyverse, Converse Türkiye'nin sayfa yapısını ve alışveriş akışlarını
 1. `npm run lint`
 2. `npm run format:check`
 3. `npm run typecheck`
-4. Değişikliği tarayıcıda kontrol et
+4. `npm test`
+5. Değişikliği tarayıcıda kontrol et
 
 ## Commit mesajları
 
