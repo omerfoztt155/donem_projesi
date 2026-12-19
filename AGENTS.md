@@ -1,0 +1,70 @@
+# AGENTS.md
+
+Bu dosya, projede çalışan yapay zeka ajanlarının uyması gereken kuralları tanımlar.
+
+## Proje
+
+Koyverse, Converse Türkiye'nin sayfa yapısını ve alışveriş akışlarını referans alan bir eğitim projesidir. Arayüz dili Türkçedir.
+
+## Teknoloji yığını
+
+- Nuxt 3 ve Vue 3 (Nuxt 4'e yükseltilmez)
+- TypeScript, strict mod
+- Pinia: global durum
+- Express ve yerel JSON dosyaları: katalog verisi (`server-api/`)
+- Firebase Auth ve Firestore: kullanıcıya özel veri
+- ESLint ve Prettier
+
+## Atomic Design
+
+| Katman   | Konum                                | Kural                                             |
+| -------- | ------------------------------------ | ------------------------------------------------- |
+| Atom     | `components/atoms`                   | Başka bileşen, store veya API kullanmaz           |
+| Molecule | `components/molecules`               | Atomları birleştirir; yalnızca prop/emit kullanır |
+| Organism | `components/organisms`               | Gerekirse store ve composable kullanabilir        |
+| Template | `layouts/` ve `components/templates` | Yalnızca yerleşim ve slot sağlar; veri içermez    |
+| Page     | `pages/`                             | Veriyi çeker ve organism'leri bir araya getirir   |
+
+Üst katman alt katmanı kullanır; tersi yasaktır. Bir atom molecule'ü, bir molecule organism'i içe aktaramaz.
+
+## İsimlendirme
+
+- Kod ve dosya adları İngilizce, arayüz metinleri Türkçe yazılır.
+- Bileşenler: PascalCase ve en az iki kelime. Atomlar `Base` ile başlar (`BaseButton.vue`).
+- Klasör adı bileşen adına eklenmez: `<BaseButton>`. Bu yüzden bileşen adları proje genelinde benzersiz olmalıdır.
+- Composable: `useCart.ts`. Store: `stores/cart.ts` içinde `useCartStore`.
+- Sayfa ve rota dosyaları: kebab-case.
+
+## TypeScript ve Vue
+
+- Bileşenler `<script setup lang="ts">` ile yazılır; Options API kullanılmaz.
+- `any` yasaktır. Bilinmeyen veri `unknown` ile alınır ve daraltılır.
+- Ortak tipler `types/` klasöründe tutulur.
+- Prop ve emit tanımları tiplidir.
+
+## Veri ve render
+
+- Herkese açık katalog sayfaları SSR, bilgilendirme sayfaları prerender, kullanıcıya özel sayfalar CSR çalışır.
+- Render modu `nuxt.config.ts` içindeki `routeRules` ile belirlenir.
+- Veri çeken her sayfada yükleme, hata ve boş durum bulunur.
+
+## Yapılmaması gerekenler
+
+- Referans sitenin logosunu, fotoğraflarını, metinlerini veya marka renklerini kopyalamak
+- Referans sitenin API'lerine istek atmak veya siteyi taramak
+- Gizli anahtarları koda, repoya veya ajan bağlamına koymak
+- `json-server` gibi hazır API araçları kullanmak
+- Var olduğu doğrulanmamış paket veya API kullanmak
+- Tip veya lint hatalarını yorum satırıyla susturmak
+- Git commit veya push yapmak; bunları proje sahibi yapar
+
+## İş bitmeden önce
+
+1. `npm run lint`
+2. `npm run format:check`
+3. `npm run typecheck`
+4. Değişikliği tarayıcıda kontrol et
+
+## Commit mesajları
+
+Conventional Commits kullanılır: `feat(cart): add quantity stepper`. Her commit tek bir amaca hizmet eder.
