@@ -93,6 +93,17 @@ export interface ProductFilters {
   price: { min: number; max: number }
 }
 
+/** Kullanıcının seçtiği filtreler; adlar API parametreleriyle aynıdır */
+export interface ProductFilterSelection {
+  category: string[]
+  brand: string[]
+  gender: string[]
+  color: string[]
+  size: string[]
+  minPrice: number | null
+  maxPrice: number | null
+}
+
 export interface SearchSuggestions {
   products: Pick<ProductSummary, 'slug' | 'name' | 'price' | 'salePrice' | 'images'>[]
   categories: Pick<Category, 'slug' | 'name'>[]
