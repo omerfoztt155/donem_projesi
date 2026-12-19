@@ -13,6 +13,7 @@ Koyverse, Converse Türkiye'nin sayfa yapısını ve alışveriş akışlarını
 - Pinia: global durum
 - Express ve yerel JSON dosyaları: katalog verisi (`api/`)
 - Firebase Auth ve Firestore: kullanıcıya özel veri
+- Tailwind CSS 4: tasarım token'ları `assets/css/main.css` içindeki `@theme` bölümünde
 - ESLint ve Prettier
 
 ## Atomic Design
@@ -34,6 +35,14 @@ Koyverse, Converse Türkiye'nin sayfa yapısını ve alışveriş akışlarını
 - Klasör adı bileşen adına eklenmez: `<BaseButton>`. Bu yüzden bileşen adları proje genelinde benzersiz olmalıdır.
 - Composable: `useCart.ts`. Store: `stores/cart.ts` içinde `useCartStore`.
 - Sayfa ve rota dosyaları: kebab-case.
+
+## Tasarım
+
+- Renk, yazı ve kırılım değerleri yalnızca token olarak tanımlanır; bileşene doğrudan renk kodu yazılmaz. Ürün renkleri veriden gelir.
+- Yazı `ink`, ana buton `primary`, vurgu `accent`. Turuncu, açık zeminde yazı rengi olarak kullanılmaz; kontrastı yetersizdir.
+- Kartlar ve kutular köşeli dikdörtgendir. Kategori kutuları ve renk seçenekleri `hex`, buton, rozet ve bedenler `hex-wide` kullanır.
+- `hex` sınıfları tıklanan öğeye değil içindeki öğeye verilir; yoksa odak çerçevesi kesilir.
+- Yeni bileşen `/dev/components` sayfasına bütün durumlarıyla eklenir.
 
 ## TypeScript ve Vue
 

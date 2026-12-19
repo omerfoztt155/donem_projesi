@@ -10,7 +10,7 @@ Referans site: Converse Türkiye. Sayfa yapısı ve alışveriş akışları ref
 
 ## Teknolojiler
 
-Şu an kurulu: Nuxt 3, Vue 3, TypeScript (strict), Express 5, Vitest, ESLint, Prettier.
+Şu an kurulu: Nuxt 3, Vue 3, TypeScript (strict), Tailwind CSS 4, Express 5, Vitest, ESLint, Prettier.
 
 Eklenecek: Pinia, Firebase.
 
@@ -29,7 +29,7 @@ npm run api
 npm run dev
 ```
 
-API http://localhost:3001/api, uygulama http://localhost:3000 adresinde açılır. `.env.example` dosyası ileride gerekecek ortam değişkenlerini listeler; şu an `.env` gerekmez.
+API http://localhost:3001/api, uygulama http://localhost:3000 adresinde açılır. Bileşen kütüphanesi http://localhost:3000/dev/components adresindedir. `.env.example` dosyası ileride gerekecek ortam değişkenlerini listeler; şu an `.env` gerekmez.
 
 ## Komutlar
 
@@ -59,6 +59,8 @@ api/
   tests/        API ve veri testleri
 types/          API ve ön yüzün ortak tipleri
 public/         Yer tutucu görseller
+assets/css/     Tasarım token'ları
+utils/          Fiyat biçimleme ve menü tanımları
 layouts/        Nuxt layout'ları
 pages/          Dosya tabanlı rotalar
 ```
@@ -117,4 +119,4 @@ _Sayfalar eklendikçe doldurulacak._
 
 ## Bilinen eksikler
 
-- Proje kurulum aşamasındadır; mağaza sayfaları henüz eklenmedi.
+- Proje kurulum aşamasındadır; mağaza sayfaları henüz eklenmedi. Menü bağlantıları bu yüzden 404 verir.
