@@ -1,0 +1,156 @@
+[
+  {
+    "id": "category-1",
+    "slug": "yuksek-bilekli",
+    "name": "Yüksek Bilekli",
+    "group": "shoes",
+    "description": "Bileği saran, her mevsime uygun modeller.",
+    "image": {
+      "src": "/images/placeholders/yuksek-bilekli-1.svg",
+      "alt": "Yüksek Bilekli kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-2",
+    "slug": "alcak-bilekli",
+    "name": "Alçak Bilekli",
+    "group": "shoes",
+    "description": "Hafif ve günlük kullanıma uygun modeller.",
+    "image": {
+      "src": "/images/placeholders/alcak-bilekli-1.svg",
+      "alt": "Alçak Bilekli kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-3",
+    "slug": "platform",
+    "name": "Platform",
+    "group": "shoes",
+    "description": "Kalın tabanlı, boy kazandıran modeller.",
+    "image": {
+      "src": "/images/placeholders/platform-1.svg",
+      "alt": "Platform kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-4",
+    "slug": "bot",
+    "name": "Bot",
+    "group": "shoes",
+    "description": "Soğuk ve yağışlı günler için botlar.",
+    "image": {
+      "src": "/images/placeholders/bot-1.svg",
+      "alt": "Bot kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-5",
+    "slug": "bagciksiz",
+    "name": "Bağcıksız",
+    "group": "shoes",
+    "description": "Kolay giyilip çıkarılan modeller.",
+    "image": {
+      "src": "/images/placeholders/bagciksiz-1.svg",
+      "alt": "Bağcıksız kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-6",
+    "slug": "kaykay",
+    "name": "Kaykay",
+    "group": "shoes",
+    "description": "Tahta üzerinde dayanıklı modeller.",
+    "image": {
+      "src": "/images/placeholders/kaykay-1.svg",
+      "alt": "Kaykay kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-7",
+    "slug": "kosu",
+    "name": "Koşu ve Antrenman",
+    "group": "shoes",
+    "description": "Hareketli günler için spor ayakkabılar.",
+    "image": {
+      "src": "/images/placeholders/kosu-1.svg",
+      "alt": "Koşu ve Antrenman kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-8",
+    "slug": "tisort",
+    "name": "Tişört",
+    "group": "clothing",
+    "description": "Günlük kombinlerin temel parçaları.",
+    "image": {
+      "src": "/images/placeholders/tisort-1.svg",
+      "alt": "Tişört kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-9",
+    "slug": "sweatshirt",
+    "name": "Sweatshirt",
+    "group": "clothing",
+    "description": "Serin günler için yumuşak üstler.",
+    "image": {
+      "src": "/images/placeholders/sweatshirt-1.svg",
+      "alt": "Sweatshirt kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-10",
+    "slug": "esofman-alti",
+    "name": "Eşofman Altı",
+    "group": "clothing",
+    "description": "Evde ve dışarıda rahat altlar.",
+    "image": {
+      "src": "/images/placeholders/esofman-alti-1.svg",
+      "alt": "Eşofman Altı kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-11",
+    "slug": "ceket",
+    "name": "Ceket",
+    "group": "clothing",
+    "description": "Mevsim geçişlerine uygun ceketler.",
+    "image": {
+      "src": "/images/placeholders/ceket-1.svg",
+      "alt": "Ceket kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-12",
+    "slug": "canta",
+    "name": "Çanta",
+    "group": "accessories",
+    "description": "Okul, iş ve gezi için çantalar.",
+    "image": {
+      "src": "/images/placeholders/canta-1.svg",
+      "alt": "Çanta kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-13",
+    "slug": "corap",
+    "name": "Çorap",
+    "group": "accessories",
+    "description": "Tekli ve çoklu çorap seçenekleri.",
+    "image": {
+      "src": "/images/placeholders/corap-1.svg",
+      "alt": "Çorap kategorisi için yer tutucu görsel"
+    }
+  },
+  {
+    "id": "category-14",
+    "slug": "sapka",
+    "name": "Şapka",
+    "group": "accessories",
+    "description": "Her mevsim için şapkalar.",
+    "image": {
+      "src": "/images/placeholders/sapka-1.svg",
+      "alt": "Şapka kategorisi için yer tutucu görsel"
+    }
+  }
+]

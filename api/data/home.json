@@ -1,0 +1,131 @@
+{
+  "announcements": [
+    {
+      "id": "announcement-1",
+      "text": "1.500 TL ve üzeri siparişlerde kargo bizden",
+      "link": "/yardim"
+    },
+    {
+      "id": "announcement-2",
+      "text": "30 gün içinde kolay iade",
+      "link": "/iade-kosullari"
+    },
+    {
+      "id": "announcement-3",
+      "text": "Kış Fırsatları başladı",
+      "link": "/kampanya/kis-firsatlari"
+    }
+  ],
+  "banners": [
+    {
+      "id": "banner-1",
+      "title": "Kışı koyver gitsin",
+      "subtitle": "Seçili ürünlerde %40’a varan indirim.",
+      "ctaLabel": "Fırsatları gör",
+      "link": "/kampanya/kis-firsatlari",
+      "image": {
+        "src": "/images/placeholders/banner-1.svg",
+        "alt": "Kış Fırsatları için yer tutucu görsel"
+      }
+    },
+    {
+      "id": "banner-2",
+      "title": "Yeni sezon burada",
+      "subtitle": "Yeni renkler, yeni silüetler.",
+      "ctaLabel": "Yenileri keşfet",
+      "link": "/kampanya/yeni-sezon",
+      "image": {
+        "src": "/images/placeholders/banner-2.svg",
+        "alt": "Yeni Sezon için yer tutucu görsel"
+      }
+    }
+  ],
+  "tiles": [
+    {
+      "id": "tile-1",
+      "title": "Yüksek Bilekli",
+      "link": "/kategori/yuksek-bilekli",
+      "image": {
+        "src": "/images/placeholders/yuksek-bilekli-1.svg",
+        "alt": "Yüksek Bilekli için yer tutucu görsel"
+      }
+    },
+    {
+      "id": "tile-2",
+      "title": "Alçak Bilekli",
+      "link": "/kategori/alcak-bilekli",
+      "image": {
+        "src": "/images/placeholders/alcak-bilekli-1.svg",
+        "alt": "Alçak Bilekli için yer tutucu görsel"
+      }
+    },
+    {
+      "id": "tile-3",
+      "title": "Platform",
+      "link": "/kategori/platform",
+      "image": {
+        "src": "/images/placeholders/platform-1.svg",
+        "alt": "Platform için yer tutucu görsel"
+      }
+    },
+    {
+      "id": "tile-4",
+      "title": "Sweatshirt",
+      "link": "/kategori/sweatshirt",
+      "image": {
+        "src": "/images/placeholders/sweatshirt-1.svg",
+        "alt": "Sweatshirt için yer tutucu görsel"
+      }
+    }
+  ],
+  "featuredCollections": [
+    {
+      "slug": "cok-satanlar",
+      "title": "Çok Satanlar",
+      "description": "En çok tercih edilen ürünler.",
+      "link": "/arama?sort=best-selling",
+      "productSlugs": [
+        "vapur-corap",
+        "cinar-canta",
+        "zirve-antrenman-ayakkabisi",
+        "marti-bot",
+        "zirve-yuksek-bilekli-sneaker",
+        "marti-esofman-alti",
+        "aksam-sweatshirt",
+        "marti-bagciksiz-ayakkabi"
+      ]
+    },
+    {
+      "slug": "yeni-sezon",
+      "title": "Yeni Sezon",
+      "description": "Mağazaya son eklenenler.",
+      "link": "/kampanya/yeni-sezon",
+      "productSlugs": [
+        "aksam-sweatshirt",
+        "rihtim-kaykay-ayakkabisi",
+        "adacayi-bot",
+        "kivilcim-bagciksiz-ayakkabi",
+        "kesif-esofman-alti",
+        "dalga-yuksek-bilekli-sneaker",
+        "cinar-canta",
+        "imbat-platform-sneaker"
+      ]
+    },
+    {
+      "slug": "bot-mevsimi",
+      "title": "Bot Mevsimi",
+      "description": "Yağmura ve soğuğa hazır modeller.",
+      "link": "/kategori/bot",
+      "productSlugs": [
+        "marti-bot",
+        "sahne-bot",
+        "meltem-bot",
+        "adacayi-bot",
+        "yaprak-bot",
+        "yanki-bot",
+        "kivilcim-bot",
+        "teras-bot"
+      ]
+    }
+  ]
+}

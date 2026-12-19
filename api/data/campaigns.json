@@ -1,0 +1,38 @@
+[
+  {
+    "id": "campaign-1",
+    "slug": "kis-firsatlari",
+    "title": "Kış Fırsatları",
+    "description": "Seçili ürünlerde sezon indirimleri.",
+    "image": {
+      "src": "/images/placeholders/banner-1.svg",
+      "alt": "Kış Fırsatları için yer tutucu görsel"
+    },
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-01-31"
+  },
+  {
+    "id": "campaign-2",
+    "slug": "yeni-sezon",
+    "title": "Yeni Sezon",
+    "description": "Sonbahar ve kış için eklenen son modeller.",
+    "image": {
+      "src": "/images/placeholders/banner-2.svg",
+      "alt": "Yeni Sezon için yer tutucu görsel"
+    },
+    "startsAt": "2026-09-01",
+    "endsAt": "2027-02-28"
+  },
+  {
+    "id": "campaign-3",
+    "slug": "bin-tl-alti",
+    "title": "1.000 TL Altı",
+    "description": "Bütçe dostu ürünlerden seçmeler.",
+    "image": {
+      "src": "/images/placeholders/banner-3.svg",
+      "alt": "1.000 TL Altı için yer tutucu görsel"
+    },
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-03-31"
+  }
+]
