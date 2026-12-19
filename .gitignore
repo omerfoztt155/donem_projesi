@@ -1,0 +1,29 @@
+# Bağımlılıklar
+node_modules/
+
+# Nuxt / Nitro çıktıları
+.nuxt/
+.output/
+.nitro/
+.cache/
+.data/
+dist/
+
+# Gizli anahtarlar
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+
+# Günlükler ve testler
+*.log
+logs/
+coverage/
+.firebase/
+
+# Editör / işletim sistemi
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
