@@ -10,6 +10,8 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
     typeCheck: true,
+    // API'nin kendi tsconfig dosyası var; Nuxt onu ayrıca denetlemesin.
+    tsConfig: { exclude: ['../api'] },
   },
 
   app: {
