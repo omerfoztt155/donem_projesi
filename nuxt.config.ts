@@ -1,8 +1,21 @@
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   modules: ['@nuxt/eslint'],
   devtools: { enabled: true },
   telemetry: false,
+
+  css: [
+    '@fontsource-variable/inter/index.css',
+    '@fontsource/chakra-petch/600.css',
+    '@fontsource/chakra-petch/700.css',
+    '~/assets/css/main.css',
+  ],
+  vite: { plugins: [tailwindcss()] },
+
+  // Statik sayfalar routeRules ile tek tek seçilecek; menüdeki SSR sayfaları taranmasın.
+  nitro: { prerender: { crawlLinks: false } },
 
   // Bileşenler klasör ön eki olmadan kullanılır: <BaseButton>, <AtomsBaseButton> değil.
   components: [{ path: '~/components', pathPrefix: false }],

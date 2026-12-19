@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+/* Tasarım token'ları: renk, yazı ve kırılımlar yalnızca burada tanımlanır. */
+@theme {
+  /* Ana palet */
+  --color-surface: #f5fbe6;
+  --color-primary: #215e61;
+  --color-ink: #233d4d;
+  --color-accent: #fe7f2d;
+
+  /* Ana paletten türetilen tonlar */
+  --color-primary-dark: #18484a;
+  --color-accent-dark: #f06a12;
+  --color-on-accent: #1a2f3c;
+  --color-panel: #fbfdf4;
+  --color-mist: #dfe9d3;
+  --color-muted: #4d6470;
+  --color-danger: #b3261e;
+
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Chakra Petch', 'Inter Variable', sans-serif;
+
+  /* Telefon: 640 altı, tablet: 768+, masaüstü: 1024+ */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  /*
+   * clip-path odak çerçevesini de keser. Bu yüzden altıgen kesim tıklanan öğeye değil,
+   * içindeki öğeye uygulanır; çerçeve dıştaki öğede görünür kalır.
+   */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+}
+
+/* Tam altıgen: kategori kutuları ve renk seçenekleri */
+@utility hex {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+/* Yatay altıgen: butonlar, rozetler ve bedenler */
+@utility hex-wide {
+  --cut: 0.75rem;
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% 50%,
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 50%
+  );
+}
+
+@utility page-container {
+  @apply mx-auto w-full max-w-7xl px-4 md:px-6;
+}
