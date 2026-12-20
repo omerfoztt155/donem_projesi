@@ -1,6 +1,6 @@
 # Koyverse
 
-Web Programlama dersi dönem projesi: Nuxt 3 ile geliştirilen bir ayakkabı ve giyim mağazası ön yüzü.
+Web Programlama dersi dönem projesi: Nuxt 3 ile geliştirilen bir ayakkabı ve çorap mağazası ön yüzü.
 
 > Proje yalnızca eğitim amaçlıdır. Gerçek satış, ödeme veya kargo işlemi yapılmaz.
 
@@ -58,10 +58,11 @@ api/
   src/          Express uygulaması
   tests/        API ve veri testleri
 types/          API ve ön yüzün ortak tipleri
-public/         Yer tutucu görseller
+public/         Logo, ürün ve banner görselleri
 assets/css/     Tasarım token'ları
 stores/         Pinia store'ları
-composables/    useApi: API istemcisi
+composables/    API istemcisi, URL tabanlı listeleme ve satın alma mantığı
+error.vue       404 ve genel hata sayfası
 plugins/        Sepet ve favorileri localStorage'a kaydeden eklenti
 utils/          Fiyat biçimleme ve menü tanımları
 layouts/        Nuxt layout'ları
@@ -93,6 +94,7 @@ Temel adres: `http://localhost:3001/api`. Bütün uçlar GET ile çalışır.
 | `size`                                   | Beden; yalnızca stokta olanlar eşleşir                                               |
 | `minPrice`, `maxPrice`                   | TL aralığı; indirim varsa indirimli fiyata bakılır                                   |
 | `onSale`                                 | `true` veya `false`                                                                  |
+| `slug`                                   | Virgülle ayrılmış ürün slug'ları; bilinmeyen atlanır                                 |
 | `search`                                 | Ürün, kategori, marka ve renk adlarında arama                                        |
 | `sort`                                   | `recommended`, `price-asc`, `price-desc`, `newest`, `best-selling`                   |
 | `page`, `pageSize`                       | Varsayılan 1 ve 24; `pageSize` en fazla 60                                           |
@@ -111,7 +113,7 @@ Bilinmeyen slug 404, hatalı veya bilinmeyen parametre 400 döner:
 }
 ```
 
-Port `API_PORT`, izin verilen ön yüz adresi `CORS_ORIGIN` ortam değişkeniyle değiştirilebilir. Ürünler, markalar ve görseller bu proje için hazırlanmış örneklerdir.
+Port `API_PORT`, izin verilen ön yüz adresi `CORS_ORIGIN` ortam değişkeniyle değiştirilebilir. Ürünler ve markalar bu proje için hazırlanmış örneklerdir. Ürün modelleri yapay zekâ ile üretilmiştir; her modelin renkleri tek bir yeşil görselden betikle boyanır. Adresteki `{color}` yerine rengin slug değeri gelir: `bot-1-{color}.webp`.
 
 ## Pinia store'ları
 
@@ -125,11 +127,20 @@ Port `API_PORT`, izin verilen ön yüz adresi `CORS_ORIGIN` ortam değişkeniyle
 
 ## Sayfalar ve render modları
 
-_Sayfalar eklendikçe doldurulacak._
-
-| Sayfa | Rota | Mod | Gerekçe |
-| ----- | ---- | --- | ------- |
+| Sayfa               | Rota               | Mod | Gerekçe                                        |
+| ------------------- | ------------------ | --- | ---------------------------------------------- |
+| Ana sayfa           | `/`                | SSR | SEO; kampanyalar sık değişir                   |
+| Kadın, Erkek, Çocuk | `/[audience]`      | SSR | SEO; ürün ve stok sık değişir                  |
+| Kategori            | `/kategori/[slug]` | SSR | SEO; filtreler URL'den okunur                  |
+| Kampanya            | `/kampanya/[slug]` | SSR | SEO; içerik dönemseldir                        |
+| Marka               | `/marka/[slug]`    | SSR | SEO                                            |
+| Arama               | `/arama`           | SSR | Sonuç sorguya göre değişir, önceden üretilemez |
+| Ürün detay          | `/urun/[slug]`     | SSR | SEO; fiyat ve stok güncel olmalı               |
+| Sepet               | `/sepet`           | CSR | Kişiye özel veri, yalnızca tarayıcıda durur    |
+| Favoriler           | `/favoriler`       | CSR | Kişiye özel veri, yalnızca tarayıcıda durur    |
+| Hata ve 404         | `error.vue`        | -   | Bulunamayan sayfa gerçek 404 kodu döner        |
 
 ## Bilinen eksikler
 
-- Proje kurulum aşamasındadır; mağaza sayfaları henüz eklenmedi. Menü bağlantıları bu yüzden 404 verir.
+- Ödeme, giriş, hesap ve bilgilendirme sayfaları henüz eklenmedi; bağlantıları 404 sayfasını açar.
+- Ürün yorumları Firebase ile birlikte eklenecek.

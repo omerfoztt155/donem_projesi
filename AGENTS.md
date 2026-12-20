@@ -39,7 +39,9 @@ Koyverse, Converse Türkiye'nin sayfa yapısını ve alışveriş akışlarını
 ## Tasarım
 
 - Renk, yazı ve kırılım değerleri yalnızca token olarak tanımlanır; bileşene doğrudan renk kodu yazılmaz. Ürün renkleri veriden gelir.
-- Yazı `ink`, ana buton `primary`, vurgu `accent`. Turuncu, açık zeminde yazı rengi olarak kullanılmaz; kontrastı yetersizdir.
+- Başlık ve ürün adları `title` sınıfını (italik serif), diğer bütün metinler ve düğmeler Arial kullanır. Logo yazısı `public/images/wordmark.png` maskesidir; rengi bulunduğu yerin yazı renginden gelir.
+- Yazı `ink`, ana buton `primary`, vurgu `accent`. `accent` zeminin üstünde yazı `on-accent` olur. Siyah `accent`, koyu zeminde yazı rengi olarak kullanılmaz; kontrastı yetersizdir.
+- Ürün görselinin adresi `colorImage` ile üretilir; seçili renk `{color}` yerine yazılır. Veriye yeni renk eklenirse her model için o rengin görseli de üretilir.
 - Kartlar ve kutular köşeli dikdörtgendir. Kategori kutuları ve renk seçenekleri `hex`, buton, rozet ve bedenler `hex-wide` kullanır.
 - `hex` sınıfları tıklanan öğeye değil içindeki öğeye verilir; yoksa odak çerçevesi kesilir.
 - Yeni bileşen `/dev/components` sayfasına bütün durumlarıyla eklenir.
@@ -56,6 +58,8 @@ Koyverse, Converse Türkiye'nin sayfa yapısını ve alışveriş akışlarını
 - Express API'ye yalnızca `useApi` üzerinden istek atılır. Yeni uç için buraya tipli bir fonksiyon eklenir.
 - Birden çok bileşenin paylaştığı durum store'da, tek bileşenin durumu `ref` olarak bileşende tutulur.
 - Store'lar hatayı fırlatmaz; `error` alanına Türkçe mesaj yazar.
+- Filtre, sıralama ve sayfa numarasının kaynağı URL'dir: `useListingQuery` okur ve yazar, `useProductListing` yükler. Bu değerler store'da ayrıca değiştirilmez.
+- Bulunamayan kayıt `error.vue` üzerinden gerçek 404 durum koduyla gösterilir.
 - `localStorage` yalnızca `plugins/persist-stores.client.ts` içinde, hidrasyon bittikten sonra okunur.
 - Herkese açık katalog sayfaları SSR, bilgilendirme sayfaları prerender, kullanıcıya özel sayfalar CSR çalışır.
 - Render modu `nuxt.config.ts` içindeki `routeRules` ile belirlenir.
