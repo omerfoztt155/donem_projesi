@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import type { ProductImage } from '~/types/catalog'
 
-const { images, color = undefined } = defineProps<{ images: ProductImage[]; color?: string }>()
+const { images, color } = defineProps<{
+  images: ProductImage[]
+  /** Seçili rengin slug'ı */
+  color: string
+}>()
 
 const index = ref(0)
-const current = computed(() => images[index.value])
+const photos = computed(() => images.map((image) => colorImage(image, color)))
+const current = computed(() => photos.value[index.value])
 
 watch(
   () => images,
@@ -24,7 +29,7 @@ function move(step: number) {
     class="flex flex-col gap-3 md:flex-row-reverse"
   >
     <div class="relative grow border-2 border-primary bg-panel">
-      <BaseProductImage :src="current.src" :alt="current.alt" :color="color" />
+      <BaseProductImage :src="current.src" :alt="current.alt" :zoom="current.zoom" />
       <template v-if="images.length > 1">
         <button
           type="button"
@@ -49,7 +54,7 @@ function move(step: number) {
     </div>
 
     <ul v-if="images.length > 1" class="flex gap-2 md:flex-col">
-      <li v-for="(image, imageIndex) in images" :key="image.src">
+      <li v-for="(image, imageIndex) in photos" :key="image.alt">
         <button
           type="button"
           class="block w-20 border-2 bg-panel"
@@ -58,7 +63,7 @@ function move(step: number) {
           :aria-pressed="imageIndex === index"
           @click="index = imageIndex"
         >
-          <BaseProductImage :src="image.src" :color="color" />
+          <BaseProductImage :src="image.src" :zoom="image.zoom" />
         </button>
       </li>
     </ul>
