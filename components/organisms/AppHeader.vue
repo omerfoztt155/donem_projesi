@@ -14,8 +14,20 @@ watch(
   () => route.fullPath,
   () => {
     openMenu.value = null
-    ui.close()
+    // Filtre paneli her seçimde adresi değiştirir; kullanıcı kapatana kadar açık kalmalı.
+    if (!ui.filtersOpen) ui.close()
   },
+)
+watch(
+  () => route.path,
+  () => ui.close(),
+)
+
+// Arama kutusu, arama sayfasındaki terimi gösterir.
+watch(
+  () => (route.path === '/arama' ? parseListingQuery(route.query).search : ''),
+  (term) => (search.value = term),
+  { immediate: true },
 )
 
 function goToSearch(term: string) {
@@ -59,7 +71,7 @@ function onFocusOut(event: FocusEvent) {
           >
             <NuxtLink
               :to="item.to"
-              class="block border-b-4 px-3 py-5 font-display font-bold whitespace-nowrap"
+              class="block border-b-4 px-3 py-5 font-bold whitespace-nowrap"
               :class="openMenu === item.label ? 'border-accent' : 'border-transparent'"
             >
               {{ item.label }}
@@ -96,7 +108,7 @@ function onFocusOut(event: FocusEvent) {
         <NuxtLink to="/giris" class="p-2" aria-label="Giriş yap">
           <BaseIcon name="user" />
         </NuxtLink>
-        <NuxtLink to="/hesabim/favoriler" class="p-2" aria-label="Favorilerim">
+        <NuxtLink to="/favoriler" class="p-2" aria-label="Favorilerim">
           <BaseIcon name="heart" />
         </NuxtLink>
         <button
@@ -121,9 +133,7 @@ function onFocusOut(event: FocusEvent) {
       <nav aria-label="Mobil menü">
         <template v-for="item in navigation" :key="item.label">
           <details v-if="item.groups.length" class="group border-b-2 border-mist">
-            <summary
-              class="flex list-none items-center justify-between py-4 font-display text-lg font-bold"
-            >
+            <summary class="flex list-none items-center justify-between py-4 text-lg font-bold">
               {{ item.label }}
               <BaseIcon name="chevron-down" class="transition-transform group-open:rotate-180" />
             </summary>
@@ -147,7 +157,7 @@ function onFocusOut(event: FocusEvent) {
           <NuxtLink
             v-else
             :to="item.to"
-            class="block border-b-2 border-mist py-4 font-display text-lg font-bold"
+            class="block border-b-2 border-mist py-4 text-lg font-bold"
           >
             {{ item.label }}
           </NuxtLink>

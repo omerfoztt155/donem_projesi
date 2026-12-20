@@ -11,12 +11,23 @@ export default defineNuxtConfig({
     public: { apiBase: 'http://localhost:3001/api' },
   },
 
-  css: [
-    '@fontsource-variable/inter/index.css',
-    '@fontsource/chakra-petch/600.css',
-    '@fontsource/chakra-petch/700.css',
-    '~/assets/css/main.css',
-  ],
+  // Katalog sayfaları arama motorları ve hızlı ilk açılış için sunucuda çizilir (SSR).
+  // Sepet ve favoriler kişiye özeldir; yalnızca tarayıcıda çizilir (CSR).
+  routeRules: {
+    '/': { ssr: true },
+    '/kadin': { ssr: true },
+    '/erkek': { ssr: true },
+    '/cocuk': { ssr: true },
+    '/kategori/**': { ssr: true },
+    '/kampanya/**': { ssr: true },
+    '/marka/**': { ssr: true },
+    '/arama': { ssr: true },
+    '/urun/**': { ssr: true },
+    '/sepet': { ssr: false },
+    '/favoriler': { ssr: false },
+  },
+
+  css: ['@fontsource/stix-two-text/500-italic.css', '~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
 
   // Statik sayfalar routeRules ile tek tek seçilecek; menüdeki SSR sayfaları taranmasın.
@@ -35,7 +46,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'tr' },
-      titleTemplate: '%s | Koyverse',
+      title: 'Koyverse',
+      link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     },
   },
 })

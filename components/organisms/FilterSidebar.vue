@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import type { ProductFilters, ProductFilterSelection } from '~/types/catalog'
+import type { ProductFilters, ProductFilterSelection, ProductScope } from '~/types/catalog'
 
 const model = defineModel<ProductFilterSelection>({ required: true })
 
-defineProps<{ filters: ProductFilters }>()
+const { hidden = [] } = defineProps<{
+  filters: ProductFilters
+  /** Sayfanın kapsamında zaten sabit olan filtreler */
+  hidden?: (keyof ProductScope)[]
+}>()
 
 // Fiyat, her tuşta değil "Uygula" ile gönderilir; bu yüzden ayrı bir taslakta tutulur.
 const minPrice = ref('')
@@ -60,12 +64,14 @@ function clear() {
     </div>
 
     <FilterGroup
+      v-if="!hidden.includes('category')"
       title="Kategori"
       :options="filters.categories"
       :model-value="model.category"
       @update:model-value="update({ category: $event })"
     />
     <FilterGroup
+      v-if="!hidden.includes('gender')"
       title="Cinsiyet"
       :options="filters.genders"
       :model-value="model.gender"
@@ -86,6 +92,7 @@ function clear() {
       @update:model-value="update({ size: $event })"
     />
     <FilterGroup
+      v-if="!hidden.includes('brand')"
       title="Marka"
       :options="filters.brands"
       :model-value="model.brand"
@@ -93,7 +100,7 @@ function clear() {
     />
 
     <form class="space-y-3 py-4" novalidate @submit.prevent="applyPrice">
-      <h3>Fiyat (TL)</h3>
+      <h3 class="text-lg">Fiyat (TL)</h3>
       <div class="flex items-center gap-2">
         <BaseInput
           v-model="minPrice"

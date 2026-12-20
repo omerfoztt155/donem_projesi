@@ -6,5 +6,6 @@
     </main>
     <AppFooter :groups="footerNavigation" />
     <CartDrawer />
+    <QuickAddDrawer />
   </div>
 </template>

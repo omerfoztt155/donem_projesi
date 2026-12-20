@@ -12,7 +12,7 @@ defineProps<{ groups: NavGroup[] }>()
         <p class="mt-3 max-w-xs">Rahat adımlar, sert çizgiler. Gerisini koyver gitsin.</p>
       </div>
       <nav v-for="group in groups" :key="group.title" :aria-label="group.title">
-        <h2 class="mb-3 text-lg text-accent">{{ group.title }}</h2>
+        <h2 class="mb-3 text-lg">{{ group.title }}</h2>
         <ul class="space-y-2">
           <li v-for="link in group.links" :key="link.to">
             <NuxtLink :to="link.to" class="hover:underline focus-visible:outline-surface">
