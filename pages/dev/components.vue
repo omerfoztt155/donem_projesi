@@ -37,56 +37,35 @@ const lastSearch = ref('')
 const quantity = ref(2)
 const groupSelection = ref<string[]>(['bot'])
 const favorites = ref<string[]>(['ornek-normal'])
-const selection = ref<ProductFilterSelection>({
-  category: ['bot'],
-  brand: [],
-  gender: [],
-  color: [],
-  size: [],
-  minPrice: null,
-  maxPrice: null,
-})
+const selection = ref<ProductFilterSelection>({ ...emptyFilterSelection(), category: ['bot'] })
 
 const firstProduct = sampleProducts[0]
 const galleryColor = computed(() => firstProduct?.colors.find((c) => c.slug === color.value)?.hex)
 
-const cartOpen = ref(false)
-const cart = ref<CartItem[]>([])
+const ui = useUiStore()
+const lastAdded = ref('')
+const sortValue = ref<'a' | 'b'>('a')
+const sortOptions = [
+  { value: 'a', label: 'Birinci seçenek' },
+  { value: 'b', label: 'İkinci seçenek' },
+] as const
+
+const cartLine = ref<CartItem>({
+  id: 'ornek-satir',
+  productSlug: 'ornek-indirimli',
+  name: 'Sepet satırı örneği',
+  image: { src: '/images/placeholders/kosu-1.svg', alt: '' },
+  color: { slug: 'petrol', name: 'Petrol', hex: '#215e61' },
+  size: '40',
+  price: 3499,
+  salePrice: 2799,
+  quantity: 2,
+})
 
 function toggleFavorite({ slug }: ProductSummary) {
   favorites.value = favorites.value.includes(slug)
     ? favorites.value.filter((item) => item !== slug)
     : [...favorites.value, slug]
-}
-
-function addToCart(product: ProductSummary, colorSlug: string) {
-  const productColor = product.colors.find((item) => item.slug === colorSlug)
-  const productSize = product.sizes.find((item) => item.inStock)
-  const image = product.images[0]
-  if (!productColor || !productSize || !image) return
-
-  const id = `${product.slug}-${colorSlug}-${productSize.label}`
-  const existing = cart.value.find((item) => item.id === id)
-  if (existing) existing.quantity = Math.min(existing.quantity + 1, 10)
-  else {
-    cart.value.push({
-      id,
-      productSlug: product.slug,
-      name: product.name,
-      image,
-      color: productColor,
-      size: productSize.label,
-      price: product.price,
-      salePrice: product.salePrice,
-      quantity: 1,
-    })
-  }
-  cartOpen.value = true
-}
-
-function updateQuantity(id: string, value: number) {
-  const item = cart.value.find((line) => line.id === id)
-  if (item) item.quantity = value
 }
 </script>
 
@@ -160,6 +139,10 @@ function updateQuantity(id: string, value: number) {
           @click="size = option.label"
         />
       </div>
+      <div class="flex gap-3">
+        <BaseSelect v-model="sortValue" :options="sortOptions" aria-label="Seçim kutusu" />
+        <BaseSelect v-model="sortValue" :options="sortOptions" disabled aria-label="Pasif seçim" />
+      </div>
       <BaseSkeleton class="h-6 w-60" />
     </section>
 
@@ -174,6 +157,7 @@ function updateQuantity(id: string, value: number) {
           <QuantityStepper v-model="quantity" :max="5" />
           <QuantityStepper :model-value="1" disabled />
         </div>
+        <CartLine :item="cartLine" @update-quantity="cartLine.quantity = $event" />
         <FilterGroup
           v-model="groupSelection"
           title="Açık filtre grubu"
@@ -195,14 +179,16 @@ function updateQuantity(id: string, value: number) {
 
     <section class="space-y-6">
       <h2 class="text-2xl text-primary">Organizmalar</h2>
-      <BaseButton variant="accent" @click="cartOpen = true">
-        Sepet çekmecesini aç ({{ cart.length }})
-      </BaseButton>
+      <BaseButton variant="accent" @click="ui.open('cart')">Sepet çekmecesini aç</BaseButton>
+      <p class="text-sm text-muted">
+        Buradaki örnekler gerçek sepete eklenmez. Son tıklanan: {{ lastAdded || 'yok' }}. Çalışan
+        sepet için <NuxtLink to="/dev/stores" class="underline">store denemesine</NuxtLink> bak.
+      </p>
       <ProductGrid
         :products="sampleProducts"
         :favorites="favorites"
         @toggle-favorite="toggleFavorite"
-        @quick-add="addToCart"
+        @quick-add="(product, colorSlug) => (lastAdded = `${product.name}, ${colorSlug}`)"
       />
       <h3>Yükleniyor</h3>
       <ProductGrid :products="[]" loading :skeleton-count="4" />
@@ -216,13 +202,5 @@ function updateQuantity(id: string, value: number) {
         </div>
       </div>
     </section>
-
-    <CartDrawer
-      :open="cartOpen"
-      :items="cart"
-      @close="cartOpen = false"
-      @update-quantity="updateQuantity"
-      @remove="(id) => (cart = cart.filter((item) => item.id !== id))"
-    />
   </div>
 </template>
