@@ -1,31 +1,26 @@
 <script setup lang="ts">
-const {
-  src,
-  alt = '',
-  color = 'var(--color-primary)',
-} = defineProps<{
+const { alt = '', zoom = undefined } = defineProps<{
   src: string
   /** Yanında ürün adı yazıyorsa boş bırakılır; ekran okuyucu iki kez okumaz */
   alt?: string
-  /** SVG çizimlerde ürünün rengi; fotoğraflarda etkisizdir */
-  color?: string
+  /** Fotoğrafın burun veya topuk tarafını büyütür */
+  zoom?: 'toe' | 'heel'
 }>()
 
-const isDrawing = computed(() => src.endsWith('.svg'))
+const zoomClasses = { toe: 'origin-[95%_62%] scale-190', heel: 'origin-[5%_45%] scale-190' }
 </script>
 
 <template>
-  <!-- <use>, dosyadaki "art" çizimini alır; currentColor buradaki renge dönüşür. -->
-  <svg
-    v-if="isDrawing"
-    viewBox="0 0 512 512"
-    class="block aspect-square w-full"
-    :style="{ color }"
-    :role="alt ? 'img' : undefined"
-    :aria-label="alt || undefined"
-    :aria-hidden="alt ? undefined : true"
-  >
-    <use :href="`${src}#art`" />
-  </svg>
-  <img v-else :src="src" :alt="alt" loading="lazy" class="aspect-square w-full object-cover" />
+  <!-- multiply: fotoğrafın beyaz zemini, arkasındaki kutunun rengini alır. -->
+  <span class="block overflow-hidden mix-blend-multiply">
+    <img
+      :src="src"
+      :alt="alt"
+      width="900"
+      height="900"
+      loading="lazy"
+      class="aspect-square w-full object-contain"
+      :class="zoom && zoomClasses[zoom]"
+    />
+  </span>
 </template>

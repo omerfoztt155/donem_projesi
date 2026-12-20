@@ -30,8 +30,9 @@ const tokens = [
 
 const text = ref('')
 const checked = ref(true)
-const color = ref('petrol')
+const color = ref('mavi')
 const size = ref('38')
+const optionSize = ref<string | null>(null)
 const searchTerm = ref('')
 const lastSearch = ref('')
 const quantity = ref(2)
@@ -40,7 +41,9 @@ const favorites = ref<string[]>(['ornek-normal'])
 const selection = ref<ProductFilterSelection>({ ...emptyFilterSelection(), category: ['bot'] })
 
 const firstProduct = sampleProducts[0]
-const galleryColor = computed(() => firstProduct?.colors.find((c) => c.slug === color.value)?.hex)
+const galleryColor = computed(
+  () => firstProduct?.colors.find((c) => c.slug === color.value)?.slug ?? 'mavi',
+)
 
 const ui = useUiStore()
 const lastAdded = ref('')
@@ -54,8 +57,8 @@ const cartLine = ref<CartItem>({
   id: 'ornek-satir',
   productSlug: 'ornek-indirimli',
   name: 'Sepet satırı örneği',
-  image: { src: '/images/placeholders/kosu-1.svg', alt: '' },
-  color: { slug: 'petrol', name: 'Petrol', hex: '#215e61' },
+  image: { src: '/images/products/kosu-1-mavi.webp', alt: '' },
+  color: { slug: 'mavi', name: 'Mavi', hex: '#3f7cc4' },
   size: '40',
   price: 3499,
   salePrice: 2799,
@@ -158,6 +161,19 @@ function toggleFavorite({ slug }: ProductSummary) {
           <QuantityStepper :model-value="1" disabled />
         </div>
         <CartLine :item="cartLine" @update-quantity="cartLine.quantity = $event" />
+        <ProductOptions
+          v-if="firstProduct"
+          v-model:color="color"
+          v-model:size="optionSize"
+          :colors="firstProduct.colors"
+          :sizes="firstProduct.sizes"
+          error="Örnek hata mesajı"
+        />
+        <PagePagination :page="5" :total-pages="10" :link-for="() => '/dev/components'" />
+        <LoadError message="Örnek yükleme hatası" @action="lastAdded = 'yeniden dene'" />
+        <EmptyState icon="heart" title="Boş durum" text="Örnek açıklama">
+          <BaseButton>Eylem</BaseButton>
+        </EmptyState>
         <FilterGroup
           v-model="groupSelection"
           title="Açık filtre grubu"
@@ -171,8 +187,7 @@ function toggleFavorite({ slug }: ProductSummary) {
           :key="product.id"
           :title="product.category"
           :to="`/kategori/${product.category}`"
-          :image="product.images[0]!"
-          :color="product.colors[0]?.hex"
+          :image="colorImage(product.images[0]!, product.colors[0]?.slug)"
         />
       </div>
     </section>

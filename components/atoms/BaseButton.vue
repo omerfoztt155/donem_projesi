@@ -40,7 +40,7 @@ const elementProps = computed(() =>
     :class="block ? 'block w-full' : 'inline-block'"
   >
     <span
-      class="hex-wide flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-center font-display sm:px-7 font-bold transition-colors"
+      class="hex-wide flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-center sm:px-7 font-bold transition-colors"
       :class="variantClasses[variant]"
     >
       <span

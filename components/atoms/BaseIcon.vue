@@ -3,10 +3,14 @@ import type { IconName } from '~/types/ui'
 
 const { name, filled = false } = defineProps<{ name: IconName; filled?: boolean }>()
 
+// Kişi ve kalp yuvarlak, diğer ikonlar köşeli çizilir.
+const rounded: IconName[] = ['user', 'heart']
+
 const paths: Record<IconName, string> = {
   search: 'M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0z',
-  user: 'M8 7l4-4 4 4v3l-4 3-4-3zM4 21v-3l4-3h8l4 3v3',
-  heart: 'M12 20l-9-9V7l3-3h3l3 3 3-3h3l3 3v4z',
+  user: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1',
+  heart:
+    'M12 20.5s-8.5-5.2-8.5-11.2A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6-8.5 11.2-8.5 11.2z',
   bag: 'M4 8h16l1 13H3zM8 10V6l2-3h4l2 3v4',
   menu: 'M3 6h18M3 12h18M3 18h18',
   close: 'M5 5l14 14M19 5L5 19',
@@ -26,7 +30,7 @@ const paths: Record<IconName, string> = {
     :fill="filled ? 'currentColor' : 'none'"
     stroke="currentColor"
     stroke-width="2"
-    stroke-linejoin="miter"
+    :stroke-linejoin="rounded.includes(name) ? 'round' : 'miter'"
     aria-hidden="true"
   >
     <path :d="paths[name]" />

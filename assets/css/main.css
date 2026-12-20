@@ -3,22 +3,23 @@
 /* Tasarım token'ları: renk, yazı ve kırılımlar yalnızca burada tanımlanır. */
 @theme {
   /* Ana palet */
-  --color-surface: #f5fbe6;
-  --color-primary: #215e61;
+  --color-surface: #ffffff;
+  --color-primary: #0b5394;
   --color-ink: #233d4d;
-  --color-accent: #fe7f2d;
+  --color-accent: #000000;
 
   /* Ana paletten türetilen tonlar */
-  --color-primary-dark: #18484a;
-  --color-accent-dark: #f06a12;
-  --color-on-accent: #1a2f3c;
-  --color-panel: #fbfdf4;
-  --color-mist: #dfe9d3;
+  --color-primary-dark: #083d6d;
+  --color-accent-dark: #333333;
+  --color-on-accent: #ffffff;
+  --color-panel: #f6f9fc;
+  --color-mist: #e3edf6;
   --color-muted: #4d6470;
   --color-danger: #b3261e;
 
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-display: 'Chakra Petch', 'Inter Variable', sans-serif;
+  /* Uzun metin ve düğmeler Arial, başlık ve ürün adları italik serif */
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-display: 'STIX Two Text', 'Times New Roman', serif;
 
   /* Telefon: 640 altı, tablet: 768+, masaüstü: 1024+ */
   --breakpoint-sm: 40rem;
@@ -35,7 +36,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-bold;
+    @apply title;
   }
 
   button:not(:disabled),
@@ -50,6 +51,11 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ink;
   }
+}
+
+/* Başlıklar ve ürün adları */
+@utility title {
+  @apply font-display font-medium italic;
 }
 
 /* Tam altıgen: kategori kutuları ve renk seçenekleri */

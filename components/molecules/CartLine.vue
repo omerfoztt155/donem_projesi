@@ -9,13 +9,13 @@ const emit = defineEmits<{ 'update-quantity': [quantity: number]; remove: [] }>(
 <template>
   <article class="grid grid-cols-[5.5rem_1fr] gap-4 border-b-2 border-mist py-4">
     <div class="self-start border-2 border-primary bg-panel p-1">
-      <BaseProductImage :src="item.image.src" :color="item.color.hex" />
+      <BaseProductImage :src="item.image.src" />
     </div>
     <div class="flex flex-col gap-1.5">
       <div class="flex items-start justify-between gap-2">
         <NuxtLink
-          :to="`/urun/${item.productSlug}`"
-          class="leading-snug font-semibold hover:underline"
+          :to="`/urun/${item.productSlug}?renk=${item.color.slug}`"
+          class="title text-lg leading-snug hover:underline"
         >
           {{ item.name }}
         </NuxtLink>

@@ -21,7 +21,7 @@ function toggle(value: string) {
 
 <template>
   <details :open="open" class="group border-b-2 border-mist py-3">
-    <summary class="flex list-none items-center justify-between py-1 font-display font-bold">
+    <summary class="flex list-none items-center justify-between title py-1 text-lg">
       <span>
         {{ title }}
         <span v-if="model.length" class="text-muted">({{ model.length }})</span>

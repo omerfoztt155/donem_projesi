@@ -19,7 +19,7 @@ const { selected = false, disabled = false } = defineProps<{
       class="hex-wide flex min-h-10 min-w-14 items-center justify-center px-4 text-sm font-semibold transition-colors [--cut:0.6rem]"
       :class="[
         selected ? 'bg-primary text-surface' : 'bg-mist',
-        disabled ? 'text-muted line-through opacity-60' : !selected && 'group-hover:bg-accent',
+        disabled && 'text-muted line-through opacity-60',
       ]"
     >
       {{ label }}
