@@ -1,40 +1,33 @@
 <script setup lang="ts">
-import type { CartItem } from '~/types/cart'
-
-const { open, items } = defineProps<{ open: boolean; items: CartItem[] }>()
-
-const emit = defineEmits<{
-  close: []
-  'update-quantity': [id: string, quantity: number]
-  remove: [id: string]
-}>()
-
-const subtotal = computed(() =>
-  items.reduce((sum, item) => sum + (item.salePrice ?? item.price) * item.quantity, 0),
-)
+const cart = useCartStore()
+const ui = useUiStore()
 </script>
 
 <template>
-  <DrawerPanel :open="open" title="Sepetim" @close="emit('close')">
-    <div v-if="items.length === 0" class="py-16 text-center">
+  <DrawerPanel :open="ui.cartOpen" title="Sepetim" @close="ui.close()">
+    <div v-if="cart.items.length === 0" class="py-16 text-center">
       <BaseIcon name="bag" class="mx-auto size-14 text-primary" />
       <p class="mt-4 font-display text-xl font-bold">Sepetin boş</p>
       <p class="mt-1 mb-6 text-muted">Beğendiğin ürünleri buraya ekleyebilirsin.</p>
-      <BaseButton @click="emit('close')">Alışverişe dön</BaseButton>
+      <BaseButton @click="ui.close()">Alışverişe dön</BaseButton>
     </div>
 
     <CartLine
-      v-for="item in items"
+      v-for="item in cart.items"
       :key="item.id"
       :item="item"
-      @update-quantity="emit('update-quantity', item.id, $event)"
-      @remove="emit('remove', item.id)"
+      @update-quantity="cart.setQuantity(item.id, $event)"
+      @remove="cart.remove(item.id)"
     />
 
-    <template v-if="items.length > 0" #footer>
+    <template v-if="cart.items.length > 0" #footer>
+      <p v-if="cart.discount > 0" class="flex justify-between">
+        <span>İndirim</span>
+        <span>-{{ formatPrice(cart.discount) }}</span>
+      </p>
       <p class="mb-3 flex justify-between font-display text-lg font-bold">
-        <span>Ara toplam</span>
-        <span aria-live="polite">{{ formatPrice(subtotal) }}</span>
+        <span>Toplam</span>
+        <span aria-live="polite">{{ formatPrice(cart.total) }}</span>
       </p>
       <div class="grid gap-2">
         <BaseButton to="/odeme" variant="accent" block>Ödemeye geç</BaseButton>

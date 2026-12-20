@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import type { NavItem } from '~/types/ui'
 
-const { navigation, cartCount = 0 } = defineProps<{ navigation: NavItem[]; cartCount?: number }>()
+const { navigation } = defineProps<{ navigation: NavItem[] }>()
 
-const emit = defineEmits<{ 'open-cart': [] }>()
+const ui = useUiStore()
+const cart = useCartStore()
 
 const route = useRoute()
 const search = ref('')
 const openMenu = ref<string | null>(null)
-const mobileMenuOpen = ref(false)
 
 watch(
   () => route.fullPath,
   () => {
     openMenu.value = null
-    mobileMenuOpen.value = false
+    ui.close()
   },
 )
 
@@ -38,7 +38,7 @@ function onFocusOut(event: FocusEvent) {
         type="button"
         class="-ml-2 p-2 lg:hidden"
         aria-label="Menüyü aç"
-        @click="mobileMenuOpen = true"
+        @click="ui.open('mobile-menu')"
       >
         <BaseIcon name="menu" />
       </button>
@@ -102,22 +102,22 @@ function onFocusOut(event: FocusEvent) {
         <button
           type="button"
           class="relative p-2"
-          :aria-label="`Sepeti aç, ${cartCount} ürün`"
-          @click="emit('open-cart')"
+          :aria-label="`Sepeti aç, ${cart.count} ürün`"
+          @click="ui.open('cart')"
         >
           <BaseIcon name="bag" />
           <span
-            v-if="cartCount > 0"
+            v-if="cart.count > 0"
             class="hex absolute top-0 right-0 grid h-5 min-w-5.5 place-items-center bg-accent px-1 text-xs font-bold text-on-accent"
             aria-hidden="true"
           >
-            {{ cartCount > 99 ? '99+' : cartCount }}
+            {{ cart.count > 99 ? '99+' : cart.count }}
           </span>
         </button>
       </div>
     </div>
 
-    <DrawerPanel :open="mobileMenuOpen" title="Menü" side="left" @close="mobileMenuOpen = false">
+    <DrawerPanel :open="ui.mobileMenuOpen" title="Menü" side="left" @close="ui.close()">
       <nav aria-label="Mobil menü">
         <template v-for="item in navigation" :key="item.label">
           <details v-if="item.groups.length" class="group border-b-2 border-mist">
