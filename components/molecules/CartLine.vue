@@ -32,6 +32,7 @@ const emit = defineEmits<{ 'update-quantity': [quantity: number]; remove: [] }>(
       <div class="flex flex-wrap items-center justify-between gap-2">
         <QuantityStepper
           :model-value="item.quantity"
+          :max="MAX_ITEM_QUANTITY"
           @update:model-value="emit('update-quantity', $event)"
         />
         <BasePrice :price="item.price" :sale-price="item.salePrice" />
