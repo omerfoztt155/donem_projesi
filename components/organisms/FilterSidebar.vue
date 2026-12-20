@@ -46,15 +46,7 @@ function applyPrice() {
 }
 
 function clear() {
-  model.value = {
-    category: [],
-    brand: [],
-    gender: [],
-    color: [],
-    size: [],
-    minPrice: null,
-    maxPrice: null,
-  }
+  model.value = emptyFilterSelection()
 }
 </script>
 
