@@ -2,9 +2,14 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
-  modules: ['@nuxt/eslint'],
+  modules: ['@nuxt/eslint', '@pinia/nuxt'],
   devtools: { enabled: true },
   telemetry: false,
+
+  // .env içindeki NUXT_PUBLIC_API_BASE bu değerin yerine geçer.
+  runtimeConfig: {
+    public: { apiBase: 'http://localhost:3001/api' },
+  },
 
   css: [
     '@fontsource-variable/inter/index.css',
