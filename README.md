@@ -10,9 +10,9 @@ Referans site: Converse Türkiye. Sayfa yapısı ve alışveriş akışları ref
 
 ## Teknolojiler
 
-Şu an kurulu: Nuxt 3, Vue 3, TypeScript (strict), Tailwind CSS 4, Express 5, Vitest, ESLint, Prettier.
+Şu an kurulu: Nuxt 3, Vue 3, TypeScript (strict), Tailwind CSS 4, Pinia, Express 5, Vitest, ESLint, Prettier.
 
-Eklenecek: Pinia, Firebase.
+Eklenecek: Firebase.
 
 ## Kurulum ve çalıştırma
 
@@ -29,7 +29,7 @@ npm run api
 npm run dev
 ```
 
-API http://localhost:3001/api, uygulama http://localhost:3000 adresinde açılır. Bileşen kütüphanesi http://localhost:3000/dev/components adresindedir. `.env.example` dosyası ileride gerekecek ortam değişkenlerini listeler; şu an `.env` gerekmez.
+API http://localhost:3001/api, uygulama http://localhost:3000 adresinde açılır. Bileşen kütüphanesi `/dev/components`, API ve store denemesi `/dev/stores` adresindedir. `.env.example` dosyası ileride gerekecek ortam değişkenlerini listeler; şu an `.env` gerekmez.
 
 ## Komutlar
 
@@ -60,6 +60,9 @@ api/
 types/          API ve ön yüzün ortak tipleri
 public/         Yer tutucu görseller
 assets/css/     Tasarım token'ları
+stores/         Pinia store'ları
+composables/    useApi: API istemcisi
+plugins/        Sepet ve favorileri localStorage'a kaydeden eklenti
 utils/          Fiyat biçimleme ve menü tanımları
 layouts/        Nuxt layout'ları
 pages/          Dosya tabanlı rotalar
@@ -109,6 +112,16 @@ Bilinmeyen slug 404, hatalı veya bilinmeyen parametre 400 döner:
 ```
 
 Port `API_PORT`, izin verilen ön yüz adresi `CORS_ORIGIN` ortam değişkeniyle değiştirilebilir. Ürünler, markalar ve görseller bu proje için hazırlanmış örneklerdir.
+
+## Pinia store'ları
+
+| Store       | Sorumluluğu                                                                   |
+| ----------- | ----------------------------------------------------------------------------- |
+| `products`  | Ürün listesi, filtre, sıralama, sayfa, seçili ürün, yükleniyor ve hata durumu |
+| `cart`      | Sepet satırları, adet, indirim ve toplam                                      |
+| `favorites` | Favori ürünlerin slug'ları                                                    |
+| `ui`        | Sepet çekmecesi ve mobil menü                                                 |
+| `auth`      | Kullanıcı; şimdilik iskelet, Firebase ile doldurulacak                        |
 
 ## Sayfalar ve render modları
 

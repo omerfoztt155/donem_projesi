@@ -53,6 +53,10 @@ Koyverse, Converse Türkiye'nin sayfa yapısını ve alışveriş akışlarını
 
 ## Veri ve render
 
+- Express API'ye yalnızca `useApi` üzerinden istek atılır. Yeni uç için buraya tipli bir fonksiyon eklenir.
+- Birden çok bileşenin paylaştığı durum store'da, tek bileşenin durumu `ref` olarak bileşende tutulur.
+- Store'lar hatayı fırlatmaz; `error` alanına Türkçe mesaj yazar.
+- `localStorage` yalnızca `plugins/persist-stores.client.ts` içinde, hidrasyon bittikten sonra okunur.
 - Herkese açık katalog sayfaları SSR, bilgilendirme sayfaları prerender, kullanıcıya özel sayfalar CSR çalışır.
 - Render modu `nuxt.config.ts` içindeki `routeRules` ile belirlenir.
 - Veri çeken her sayfada yükleme, hata ve boş durum bulunur.
