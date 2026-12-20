@@ -30,13 +30,16 @@ function persistList<T>(key: string, list: Ref<T[]>, isValid: (value: unknown) =
 }
 
 export default defineNuxtPlugin((nuxtApp) => {
+  const ui = useUiStore()
   const { items } = storeToRefs(useCartStore())
   const { slugs } = storeToRefs(useFavoritesStore())
 
   // Sunucu sepeti bilmez ve boş çizer. Erken okunursa hidrasyon uyuşmazlığı oluşur;
   // bu yüzden sayfa tarayıcıda hazır olana kadar beklenir.
   nuxtApp.hooks.hookOnce('app:suspense:resolve', () => {
-    persistList('koyverse:cart', items, isCartItem)
+    // Görsel adresleri değiştiği için anahtar yenilendi; eski sepet kaydı okunmaz.
+    persistList('koyverse:cart-v2', items, isCartItem)
     persistList('koyverse:favorites', slugs, (value): value is string => typeof value === 'string')
+    ui.storageReady = true
   })
 })

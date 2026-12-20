@@ -15,32 +15,22 @@ function genderGroups(gender: 'women' | 'men' | 'kids'): NavGroup[] {
         link('Platform', 'platform'),
         link('Bot', 'bot'),
         link('Bağcıksız', 'bagciksiz'),
-      ],
-    },
-    {
-      title: 'Spor',
-      links: [link('Kaykay', 'kaykay'), link('Koşu ve Antrenman', 'kosu')],
-    },
-    {
-      title: 'Giyim',
-      links: [
-        link('Tişört', 'tisort'),
-        link('Sweatshirt', 'sweatshirt'),
-        link('Eşofman Altı', 'esofman-alti'),
-        link('Ceket', 'ceket'),
+        link('Koşu ve Antrenman', 'kosu'),
+        link('Geniş Kalıp', 'genis-kalip'),
+        link('Terlik', 'terlik'),
       ],
     },
     {
       title: 'Aksesuar',
-      links: [link('Çanta', 'canta'), link('Çorap', 'corap'), link('Şapka', 'sapka')],
+      links: [link('Çorap', 'corap'), link('Patik Çorap', 'patik-corap')],
     },
   ]
 }
 
 export const mainNavigation: NavItem[] = [
-  { label: 'Kadın', to: '/arama?gender=women', groups: genderGroups('women') },
-  { label: 'Erkek', to: '/arama?gender=men', groups: genderGroups('men') },
-  { label: 'Çocuk', to: '/arama?gender=kids', groups: genderGroups('kids') },
+  { label: 'Kadın', to: '/kadin', groups: genderGroups('women') },
+  { label: 'Erkek', to: '/erkek', groups: genderGroups('men') },
+  { label: 'Çocuk', to: '/cocuk', groups: genderGroups('kids') },
   { label: 'Yeni Sezon', to: '/kampanya/yeni-sezon', groups: [] },
   { label: 'Fırsatlar', to: '/kampanya/kis-firsatlari', groups: [] },
 ]

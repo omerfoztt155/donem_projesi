@@ -27,3 +27,12 @@ export function isApiErrorResponse(value: unknown): value is ApiErrorResponse {
 export function errorMessage(error: unknown): string {
   return error instanceof ApiRequestError ? error.message : 'Beklenmeyen bir hata oluştu.'
 }
+
+/** Veri gelmeyince sayfayı error.vue'ya yönlendirir; 404 yanıtı 404 olarak kalır. */
+export function toPageError(error: { statusCode?: number; message: string } | null | undefined) {
+  return createError({
+    statusCode: error?.statusCode ?? 503,
+    message: error?.message,
+    fatal: true,
+  })
+}

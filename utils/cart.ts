@@ -3,6 +3,10 @@ import type { CartItem } from '~/types/cart'
 /** Bir satırda bulunabilecek en fazla adet */
 export const MAX_ITEM_QUANTITY = 10
 
+/** Bu tutardan (TL) itibaren kargo ücretsiz */
+export const FREE_SHIPPING_LIMIT = 1500
+export const SHIPPING_FEE = 89
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
 

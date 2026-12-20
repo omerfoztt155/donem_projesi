@@ -9,11 +9,15 @@ export const useCartStore = defineStore('cart', () => {
   const subtotal = computed(() =>
     items.value.reduce((sum, item) => sum + item.price * item.quantity, 0),
   )
-  /** Ödenecek toplam */
+  /** İndirimli ürün toplamı; kargo hariç */
   const total = computed(() =>
     items.value.reduce((sum, item) => sum + (item.salePrice ?? item.price) * item.quantity, 0),
   )
   const discount = computed(() => subtotal.value - total.value)
+  const shipping = computed(() =>
+    items.value.length === 0 || total.value >= FREE_SHIPPING_LIMIT ? 0 : SHIPPING_FEE,
+  )
+  const payable = computed(() => total.value + shipping.value)
 
   /** Renk veya beden üründe yoksa ya da stokta değilse eklemez ve false döner. */
   function add(product: ProductSummary, colorSlug: string, sizeLabel: string): boolean {
@@ -30,8 +34,8 @@ export const useCartStore = defineStore('cart', () => {
       items.value.push({
         id,
         productSlug: product.slug,
-        name: product.name,
-        image,
+        name: productTitle(product),
+        image: colorImage(image, color.slug),
         color,
         size: size.label,
         price: product.price,
@@ -55,5 +59,17 @@ export const useCartStore = defineStore('cart', () => {
     items.value = []
   }
 
-  return { items, count, subtotal, discount, total, add, setQuantity, remove, clear }
+  return {
+    items,
+    count,
+    subtotal,
+    discount,
+    total,
+    shipping,
+    payable,
+    add,
+    setQuantity,
+    remove,
+    clear,
+  }
 })
