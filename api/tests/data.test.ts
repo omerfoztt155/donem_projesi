@@ -37,7 +37,11 @@ describe('örnek veri', () => {
 
   it('bütün görsel dosyaları public klasöründedir', () => {
     const images = [
-      ...products.flatMap((p) => p.images),
+      ...products.flatMap((p) =>
+        p.images.flatMap(({ src }) =>
+          p.colors.map((c) => ({ src: src.replace('{color}', c.slug) })),
+        ),
+      ),
       ...[...categories, ...campaigns, ...home.banners, ...home.tiles].map((item) => item.image),
     ]
     for (const src of new Set(images.map((image) => image.src))) {

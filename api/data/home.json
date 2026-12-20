@@ -2,7 +2,7 @@
   "announcements": [
     {
       "id": "announcement-1",
-      "text": "1.500 TL ve üzeri siparişlerde kargo bizden",
+      "text": "1.500 TL ve üzeri siparişlerde kargo ücretsiz",
       "link": "/yardim"
     },
     {
@@ -24,9 +24,10 @@
       "ctaLabel": "Fırsatları gör",
       "link": "/kampanya/kis-firsatlari",
       "image": {
-        "src": "/images/placeholders/banner-1.svg",
-        "alt": "Kış Fırsatları için yer tutucu görsel"
-      }
+        "src": "/images/banners/banner-1.webp",
+        "alt": "Sarı bağcıklı bot ve gri çorap"
+      },
+      "theme": "dark"
     },
     {
       "id": "banner-2",
@@ -35,9 +36,10 @@
       "ctaLabel": "Yenileri keşfet",
       "link": "/kampanya/yeni-sezon",
       "image": {
-        "src": "/images/placeholders/banner-2.svg",
-        "alt": "Yeni Sezon için yer tutucu görsel"
-      }
+        "src": "/images/banners/banner-2.webp",
+        "alt": "Mavi yüksek bilekli sneaker ve turuncu koşu ayakkabısı"
+      },
+      "theme": "light"
     }
   ],
   "tiles": [
@@ -46,8 +48,8 @@
       "title": "Yüksek Bilekli",
       "link": "/kategori/yuksek-bilekli",
       "image": {
-        "src": "/images/placeholders/yuksek-bilekli-1.svg",
-        "alt": "Yüksek Bilekli için yer tutucu görsel"
+        "src": "/images/products/yuksek-bilekli-1-mavi.webp",
+        "alt": "Yüksek Bilekli"
       }
     },
     {
@@ -55,8 +57,8 @@
       "title": "Alçak Bilekli",
       "link": "/kategori/alcak-bilekli",
       "image": {
-        "src": "/images/placeholders/alcak-bilekli-1.svg",
-        "alt": "Alçak Bilekli için yer tutucu görsel"
+        "src": "/images/products/alcak-bilekli-1-turuncu.webp",
+        "alt": "Alçak Bilekli"
       }
     },
     {
@@ -64,17 +66,17 @@
       "title": "Platform",
       "link": "/kategori/platform",
       "image": {
-        "src": "/images/placeholders/platform-1.svg",
-        "alt": "Platform için yer tutucu görsel"
+        "src": "/images/products/platform-1-bordo.webp",
+        "alt": "Platform"
       }
     },
     {
       "id": "tile-4",
-      "title": "Sweatshirt",
-      "link": "/kategori/sweatshirt",
+      "title": "Çorap",
+      "link": "/kategori/corap",
       "image": {
-        "src": "/images/placeholders/sweatshirt-1.svg",
-        "alt": "Sweatshirt için yer tutucu görsel"
+        "src": "/images/products/corap-1-sari.webp",
+        "alt": "Çorap"
       }
     }
   ],
@@ -86,13 +88,13 @@
       "link": "/arama?sort=best-selling",
       "productSlugs": [
         "vapur-corap",
-        "cinar-canta",
         "zirve-antrenman-ayakkabisi",
         "marti-bot",
         "zirve-yuksek-bilekli-sneaker",
-        "marti-esofman-alti",
-        "aksam-sweatshirt",
-        "marti-bagciksiz-ayakkabi"
+        "marti-bagciksiz-ayakkabi",
+        "sahne-bot",
+        "golge-alcak-bilekli-sneaker",
+        "bulvar-corap"
       ]
     },
     {
@@ -101,14 +103,14 @@
       "description": "Mağazaya son eklenenler.",
       "link": "/kampanya/yeni-sezon",
       "productSlugs": [
-        "aksam-sweatshirt",
-        "rihtim-kaykay-ayakkabisi",
         "adacayi-bot",
         "kivilcim-bagciksiz-ayakkabi",
-        "kesif-esofman-alti",
         "dalga-yuksek-bilekli-sneaker",
-        "cinar-canta",
-        "imbat-platform-sneaker"
+        "imbat-platform-sneaker",
+        "mozaik-bagciksiz-ayakkabi",
+        "teras-platform-sneaker",
+        "poyraz-yuksek-bilekli-sneaker",
+        "dalga-antrenman-ayakkabisi"
       ]
     },
     {

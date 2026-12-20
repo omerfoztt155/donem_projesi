@@ -1,12 +1,15 @@
 export type Gender = 'women' | 'men' | 'unisex' | 'kids'
 
-export type CategoryGroup = 'shoes' | 'clothing' | 'accessories'
+export type CategoryGroup = 'shoes' | 'accessories'
 
 export type ProductSort = 'recommended' | 'price-asc' | 'price-desc' | 'newest' | 'best-selling'
 
 export interface ProductImage {
+  /** Ürün görsellerinde {color} yerine seçili rengin slug'ı gelir; bkz. colorImage */
   src: string
   alt: string
+  /** Aynı fotoğrafın yakın planı */
+  zoom?: 'toe' | 'heel'
 }
 
 export interface ProductColor {
@@ -29,6 +32,8 @@ export interface Product {
   material: string
   /** Marka slug'ı */
   brand: string
+  /** Kart ve ürün sayfasındaki etiket; ör. "Geniş Kalıp" */
+  tag?: string
   /** Kategori slug'ı */
   category: string
   gender: Gender
@@ -102,6 +107,22 @@ export interface ProductFilterSelection {
   size: string[]
   minPrice: number | null
   maxPrice: number | null
+}
+
+/** Sayfanın sabit kapsamı; ör. kategori sayfasında { category: 'bot' } */
+export interface ProductScope {
+  category?: string
+  brand?: string
+  gender?: Gender
+  campaign?: string
+}
+
+/** Kullanıcının adres çubuğunda duran liste tercihleri */
+export interface ListingCriteria {
+  search: string
+  selection: ProductFilterSelection
+  sort: ProductSort
+  page: number
 }
 
 export interface SearchSuggestions {

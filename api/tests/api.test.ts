@@ -67,8 +67,8 @@ describe('GET /products', () => {
   })
 
   it('virgüllü ve tekrarlı çoklu seçim aynı sonucu verir', async () => {
-    const comma = await list('category=bot,canta')
-    const repeated = await list('category=bot&category=canta')
+    const comma = await list('category=bot,corap')
+    const repeated = await list('category=bot&category=corap')
     expect(comma.meta.totalItems).toBeGreaterThan(0)
     expect(repeated).toEqual(comma)
   })
@@ -95,9 +95,14 @@ describe('GET /products', () => {
   })
 
   it('aramada Türkçe harf ve büyük/küçük harf fark etmez', async () => {
-    const turkish = await list(`search=${encodeURIComponent('TİŞÖRT')}`)
+    const turkish = await list(`search=${encodeURIComponent('BAĞCIKSIZ')}`)
     expect(turkish.meta.totalItems).toBeGreaterThan(0)
-    expect(await list('search=tisort')).toEqual(turkish)
+    expect(await list('search=bagciksiz')).toEqual(turkish)
+  })
+
+  it('slug listesiyle seçili ürünleri getirir, bilinmeyeni atlar', async () => {
+    const { data } = await list(`slug=${firstProduct.slug},kaldirilmis-urun`)
+    expect(data.map((p) => p.slug)).toEqual([firstProduct.slug])
   })
 
   it.each([
@@ -140,6 +145,20 @@ describe('ürün detayı', () => {
     const { meta } = await list('category=bot')
     expect(data.categories).toEqual([{ value: 'bot', label: 'Bot', count: meta.totalItems }])
     expect(data.price.min).toBeLessThanOrEqual(data.price.max)
+  })
+})
+
+describe('beden filtresi', () => {
+  it('bedenleri küçükten büyüğe sıralar', async () => {
+    const sizesOf = async (category: string) => {
+      const { data } = await get<ApiResponse<ProductFilters>>(
+        `/products/filters?category=${category}&gender=men`,
+      )
+      return data.sizes.map((size) => size.value)
+    }
+    expect(await sizesOf('corap')).toEqual(['35-38', '39-42', '43-46'])
+    const shoes = await sizesOf('bot')
+    expect(shoes).toEqual([...shoes].sort((a, b) => Number(a) - Number(b)))
   })
 })
 

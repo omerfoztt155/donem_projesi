@@ -6,8 +6,8 @@
     "group": "shoes",
     "description": "Bileği saran, her mevsime uygun modeller.",
     "image": {
-      "src": "/images/placeholders/yuksek-bilekli-1.svg",
-      "alt": "Yüksek Bilekli kategorisi için yer tutucu görsel"
+      "src": "/images/products/yuksek-bilekli-1-mavi.webp",
+      "alt": "Yüksek Bilekli kategorisinden bir model"
     }
   },
   {
@@ -17,8 +17,8 @@
     "group": "shoes",
     "description": "Hafif ve günlük kullanıma uygun modeller.",
     "image": {
-      "src": "/images/placeholders/alcak-bilekli-1.svg",
-      "alt": "Alçak Bilekli kategorisi için yer tutucu görsel"
+      "src": "/images/products/alcak-bilekli-1-turuncu.webp",
+      "alt": "Alçak Bilekli kategorisinden bir model"
     }
   },
   {
@@ -28,8 +28,8 @@
     "group": "shoes",
     "description": "Kalın tabanlı, boy kazandıran modeller.",
     "image": {
-      "src": "/images/placeholders/platform-1.svg",
-      "alt": "Platform kategorisi için yer tutucu görsel"
+      "src": "/images/products/platform-1-bordo.webp",
+      "alt": "Platform kategorisinden bir model"
     }
   },
   {
@@ -39,8 +39,8 @@
     "group": "shoes",
     "description": "Soğuk ve yağışlı günler için botlar.",
     "image": {
-      "src": "/images/placeholders/bot-1.svg",
-      "alt": "Bot kategorisi için yer tutucu görsel"
+      "src": "/images/products/bot-1-siyah.webp",
+      "alt": "Bot kategorisinden bir model"
     }
   },
   {
@@ -50,107 +50,63 @@
     "group": "shoes",
     "description": "Kolay giyilip çıkarılan modeller.",
     "image": {
-      "src": "/images/placeholders/bagciksiz-1.svg",
-      "alt": "Bağcıksız kategorisi için yer tutucu görsel"
+      "src": "/images/products/bagciksiz-1-krem.webp",
+      "alt": "Bağcıksız kategorisinden bir model"
     }
   },
   {
     "id": "category-6",
-    "slug": "kaykay",
-    "name": "Kaykay",
-    "group": "shoes",
-    "description": "Tahta üzerinde dayanıklı modeller.",
-    "image": {
-      "src": "/images/placeholders/kaykay-1.svg",
-      "alt": "Kaykay kategorisi için yer tutucu görsel"
-    }
-  },
-  {
-    "id": "category-7",
     "slug": "kosu",
     "name": "Koşu ve Antrenman",
     "group": "shoes",
     "description": "Hareketli günler için spor ayakkabılar.",
     "image": {
-      "src": "/images/placeholders/kosu-1.svg",
-      "alt": "Koşu ve Antrenman kategorisi için yer tutucu görsel"
+      "src": "/images/products/kosu-1-gri.webp",
+      "alt": "Koşu ve Antrenman kategorisinden bir model"
     }
   },
   {
-    "id": "category-8",
-    "slug": "tisort",
-    "name": "Tişört",
-    "group": "clothing",
-    "description": "Günlük kombinlerin temel parçaları.",
-    "image": {
-      "src": "/images/placeholders/tisort-1.svg",
-      "alt": "Tişört kategorisi için yer tutucu görsel"
-    }
-  },
-  {
-    "id": "category-9",
-    "slug": "sweatshirt",
-    "name": "Sweatshirt",
-    "group": "clothing",
-    "description": "Serin günler için yumuşak üstler.",
-    "image": {
-      "src": "/images/placeholders/sweatshirt-1.svg",
-      "alt": "Sweatshirt kategorisi için yer tutucu görsel"
-    }
-  },
-  {
-    "id": "category-10",
-    "slug": "esofman-alti",
-    "name": "Eşofman Altı",
-    "group": "clothing",
-    "description": "Evde ve dışarıda rahat altlar.",
-    "image": {
-      "src": "/images/placeholders/esofman-alti-1.svg",
-      "alt": "Eşofman Altı kategorisi için yer tutucu görsel"
-    }
-  },
-  {
-    "id": "category-11",
-    "slug": "ceket",
-    "name": "Ceket",
-    "group": "clothing",
-    "description": "Mevsim geçişlerine uygun ceketler.",
-    "image": {
-      "src": "/images/placeholders/ceket-1.svg",
-      "alt": "Ceket kategorisi için yer tutucu görsel"
-    }
-  },
-  {
-    "id": "category-12",
-    "slug": "canta",
-    "name": "Çanta",
-    "group": "accessories",
-    "description": "Okul, iş ve gezi için çantalar.",
-    "image": {
-      "src": "/images/placeholders/canta-1.svg",
-      "alt": "Çanta kategorisi için yer tutucu görsel"
-    }
-  },
-  {
-    "id": "category-13",
+    "id": "category-7",
     "slug": "corap",
     "name": "Çorap",
     "group": "accessories",
     "description": "Tekli ve çoklu çorap seçenekleri.",
     "image": {
-      "src": "/images/placeholders/corap-1.svg",
-      "alt": "Çorap kategorisi için yer tutucu görsel"
+      "src": "/images/products/corap-1-sari.webp",
+      "alt": "Çorap kategorisinden bir model"
     }
   },
   {
-    "id": "category-14",
-    "slug": "sapka",
-    "name": "Şapka",
-    "group": "accessories",
-    "description": "Her mevsim için şapkalar.",
+    "id": "category-8",
+    "slug": "terlik",
+    "name": "Terlik",
+    "group": "shoes",
+    "description": "Ev ve sahil için rahat modeller.",
     "image": {
-      "src": "/images/placeholders/sapka-1.svg",
-      "alt": "Şapka kategorisi için yer tutucu görsel"
+      "src": "/images/products/terlik-2-pembe.webp",
+      "alt": "Terlik kategorisinden bir model"
+    }
+  },
+  {
+    "id": "category-9",
+    "slug": "patik-corap",
+    "name": "Patik Çorap",
+    "group": "accessories",
+    "description": "Ayakkabının içinde kalan kısa çoraplar.",
+    "image": {
+      "src": "/images/products/patik-corap-1-yesil.webp",
+      "alt": "Patik Çorap kategorisinden bir model"
+    }
+  },
+  {
+    "id": "category-10",
+    "slug": "genis-kalip",
+    "name": "Geniş Kalıp",
+    "group": "shoes",
+    "description": "Yüksek bilekli modellerin geniş ayaklar için kalıbı.",
+    "image": {
+      "src": "/images/products/yuksek-bilekli-2-kahverengi.webp",
+      "alt": "Geniş Kalıp kategorisinden bir model"
     }
   }
 ]

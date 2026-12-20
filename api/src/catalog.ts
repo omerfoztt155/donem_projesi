@@ -64,6 +64,7 @@ export function filterProducts(products: Product[], query: ProductFilterQuery): 
   return products.filter((product) => {
     const price = effectivePrice(product)
     return (
+      includesOrEmpty(query.slug, product.slug) &&
       includesOrEmpty(query.category, product.category) &&
       includesOrEmpty(query.brand, product.brand) &&
       matchesGender(product, query.gender) &&
@@ -102,6 +103,12 @@ export function relatedProducts(products: Product[], source: Product, limit = 8)
     .slice(0, limit)
 }
 
+/** Filtrede önce ayakkabı numaraları, sonra "35-38" gibi çorap aralıkları görünür. */
+function sizeRank(label: string): number {
+  const number = Number.parseInt(label, 10)
+  return label.includes('-') ? 1_000 + number : number
+}
+
 function countOptions(entries: { value: string; label: string }[]): FilterOption[] {
   const options = new Map<string, FilterOption>()
   for (const { value, label } of entries) {
@@ -133,7 +140,7 @@ export function buildFilters(products: Product[]): ProductFilters {
       products.flatMap((p) =>
         p.sizes.filter((s) => s.inStock).map((s) => ({ value: s.label, label: s.label })),
       ),
-    ),
+    ).sort((a, b) => sizeRank(a.value) - sizeRank(b.value)),
     price: {
       min: prices.length > 0 ? Math.min(...prices) : 0,
       max: prices.length > 0 ? Math.max(...prices) : 0,

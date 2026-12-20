@@ -29,6 +29,8 @@ export interface ProductFilterQuery {
   minPrice?: number
   maxPrice?: number
   onSale: boolean
+  /** Belirli ürünler; favoriler sayfası kullanır */
+  slug: string[]
   search: string
 }
 
@@ -116,6 +118,7 @@ const FILTER_FIELDS = [
   'maxPrice',
   'onSale',
   'search',
+  'slug',
 ] as const
 
 function readFilters(reader: QueryReader): ProductFilterQuery {
@@ -132,6 +135,8 @@ function readFilters(reader: QueryReader): ProductFilterQuery {
     maxPrice: reader.integer('maxPrice', 0),
     onSale: reader.oneOf('onSale', ['true', 'false'], 'false') === 'true',
     search: reader.text('search') ?? '',
+    // Kaldırılmış bir ürün favorilerde kalmış olabilir; bilinmeyen slug bu yüzden hata sayılmaz.
+    slug: (reader.text('slug') ?? '').split(',').filter((value) => value !== ''),
   }
 
   if (filters.search.length > MAX_SEARCH_LENGTH) {

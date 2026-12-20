@@ -7,44 +7,44 @@
   },
   {
     "id": "brand-2",
-    "slug": "lodos-atolye",
-    "name": "Lodos Atölye",
-    "description": "Sade çizgiler ve mevsim geçişleri için parçalar."
+    "slug": "summer-steps",
+    "name": "Summer Steps",
+    "description": "Yazın ayağınızı terletmeyecek ürünler."
   },
   {
     "id": "brand-3",
-    "slug": "kaldirim-34",
-    "name": "Kaldırım 34",
-    "description": "Şehir temposuna uygun dayanıklı ürünler."
-  },
-  {
-    "id": "brand-4",
-    "slug": "patika-yolu",
-    "name": "Patika Yolu",
-    "description": "Uzun yürüyüşler ve açık hava için tasarımlar."
-  },
-  {
-    "id": "brand-5",
     "slug": "yalin-adim",
     "name": "Yalın Adım",
     "description": "Az detaylı, rahat günlük ürünler."
   },
   {
-    "id": "brand-6",
-    "slug": "gece-vardiyasi",
-    "name": "Gece Vardiyası",
-    "description": "Koyu tonlar ve güçlü silüetler."
-  },
-  {
-    "id": "brand-7",
+    "id": "brand-4",
     "slug": "minik-tempo",
     "name": "Minik Tempo",
     "description": "Hareketli çocuklar için renkli ürünler."
   },
   {
+    "id": "brand-5",
+    "slug": "snowball",
+    "name": "Snowball",
+    "description": "Kış aylarında sıcak tutan ürünler."
+  },
+  {
+    "id": "brand-6",
+    "slug": "cloud-nap",
+    "name": "Cloud Nap",
+    "description": "Evde geçen yavaş günler için yumuşak terlikler."
+  },
+  {
+    "id": "brand-7",
+    "slug": "paper-kite",
+    "name": "Paper Kite",
+    "description": "Kâğıt kadar hafif günlük modeller."
+  },
+  {
     "id": "brand-8",
-    "slug": "dalgakiran",
-    "name": "Dalgakıran",
-    "description": "Denizden ilham alan renkler ve dokular."
+    "slug": "offbeat-alley",
+    "name": "Offbeat Alley",
+    "description": "Sıradan sokaklara uymayan cesur şehir modelleri."
   }
 ]

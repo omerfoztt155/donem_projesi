@@ -13,6 +13,8 @@ export interface Banner {
   ctaLabel: string
   link: string
   image: ProductImage
+  /** dark: koyu zemin, açık yazı */
+  theme: 'dark' | 'light'
 }
 
 export interface HomeTile {

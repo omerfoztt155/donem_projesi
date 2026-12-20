@@ -5,8 +5,8 @@
     "title": "Kış Fırsatları",
     "description": "Seçili ürünlerde sezon indirimleri.",
     "image": {
-      "src": "/images/placeholders/banner-1.svg",
-      "alt": "Kış Fırsatları için yer tutucu görsel"
+      "src": "/images/banners/banner-1.webp",
+      "alt": "Sarı bağcıklı bot ve gri çorap"
     },
     "startsAt": "2026-12-01",
     "endsAt": "2027-01-31"
@@ -17,8 +17,8 @@
     "title": "Yeni Sezon",
     "description": "Sonbahar ve kış için eklenen son modeller.",
     "image": {
-      "src": "/images/placeholders/banner-2.svg",
-      "alt": "Yeni Sezon için yer tutucu görsel"
+      "src": "/images/banners/banner-2.webp",
+      "alt": "Mavi yüksek bilekli sneaker ve turuncu koşu ayakkabısı"
     },
     "startsAt": "2026-09-01",
     "endsAt": "2027-02-28"
@@ -29,8 +29,8 @@
     "title": "1.000 TL Altı",
     "description": "Bütçe dostu ürünlerden seçmeler.",
     "image": {
-      "src": "/images/placeholders/banner-3.svg",
-      "alt": "1.000 TL Altı için yer tutucu görsel"
+      "src": "/images/banners/banner-3.webp",
+      "alt": "Yeşil patik çorap ve pembe terlik"
     },
     "startsAt": "2026-12-01",
     "endsAt": "2027-03-31"
