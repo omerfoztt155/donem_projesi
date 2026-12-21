@@ -1,6 +1,10 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'auth', middleware: 'guest' })
-useSeoMeta({ title: 'Şifremi unuttum', robots: 'noindex' })
+useSeoMeta({
+  title: 'Şifremi unuttum',
+  description: 'Koyverse hesabının şifresini e-posta ile sıfırla.',
+  robots: 'noindex',
+})
 </script>
 
 <template>

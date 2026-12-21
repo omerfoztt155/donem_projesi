@@ -1,6 +1,10 @@
 <script setup lang="ts">
 definePageMeta({ middleware: 'auth' })
-useSeoMeta({ title: 'Hesabım', robots: 'noindex' })
+useSeoMeta({
+  title: 'Hesabım',
+  description: 'Hesap bilgilerin, sepetin ve favorilerin.',
+  robots: 'noindex',
+})
 
 const auth = useAuthStore()
 </script>

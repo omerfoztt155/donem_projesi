@@ -1,5 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Sepetim', robots: 'noindex' })
+useSeoMeta({
+  title: 'Sepetim',
+  description: 'Sepetindeki ürünler, adetler ve sipariş özeti.',
+  robots: 'noindex',
+})
 
 const cart = useCartStore()
 const ui = useUiStore()

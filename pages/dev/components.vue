@@ -3,7 +3,11 @@ import type { CartItem } from '~/types/cart'
 import type { ProductFilterSelection, ProductSummary } from '~/types/catalog'
 import type { IconName } from '~/types/ui'
 
-useSeoMeta({ title: 'Bileşen Kütüphanesi', robots: 'noindex' })
+useSeoMeta({
+  title: 'Bileşen Kütüphanesi',
+  description: 'Koyverse bileşenlerinin bütün durumları.',
+  robots: 'noindex',
+})
 
 const icons: IconName[] = [
   'search',

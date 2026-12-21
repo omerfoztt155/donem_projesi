@@ -1,6 +1,10 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'auth', middleware: 'guest' })
-useSeoMeta({ title: 'Giriş yap', robots: 'noindex' })
+useSeoMeta({
+  title: 'Giriş yap',
+  description: 'Koyverse hesabına giriş yap; sepetin ve favorilerin her cihazda seninle olsun.',
+  robots: 'noindex',
+})
 
 const route = useRoute()
 const registerLink = computed(() => ({ path: '/kayit', query: route.query }))

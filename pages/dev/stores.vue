@@ -1,5 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Store Denemesi', robots: 'noindex' })
+useSeoMeta({
+  title: 'Store Denemesi',
+  description: "Pinia store'larını ve API'yi deneme sayfası.",
+  robots: 'noindex',
+})
 
 const products = useProductsStore()
 const cart = useCartStore()

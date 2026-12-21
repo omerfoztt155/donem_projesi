@@ -1,5 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Favorilerim', robots: 'noindex' })
+useSeoMeta({
+  title: 'Favorilerim',
+  description: 'Kalbe basarak kaydettiğin ürünler.',
+  robots: 'noindex',
+})
 
 const api = useApi()
 const favorites = useFavoritesStore()
