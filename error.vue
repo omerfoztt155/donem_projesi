@@ -9,7 +9,11 @@ const title = computed(() =>
 )
 
 // Hata sayfası app.vue'nun dışında çizilir; başlık eki burada ayrıca yazılır.
-useSeoMeta({ title: () => `${title.value} | Koyverse`, robots: 'noindex' })
+useSeoMeta({
+  title: () => `${title.value} | Koyverse`,
+  description: () => (isNotFound.value ? 'Aradığın sayfa bulunamadı.' : 'Sayfa şu an açılamıyor.'),
+  robots: 'noindex',
+})
 </script>
 
 <template>
@@ -31,8 +35,19 @@ useSeoMeta({ title: () => `${title.value} | Koyverse`, robots: 'noindex' })
         }}
       </p>
       <div class="flex flex-wrap justify-center gap-3">
-        <BaseButton @click="clearError({ redirect: '/' })">Ana sayfaya dön</BaseButton>
-        <BaseButton variant="secondary" @click="clearError({ redirect: '/arama' })">
+        <!-- Sunucu hatası geçici olabilir; aynı sayfa yeniden yüklenir. -->
+        <BaseButton v-if="!isNotFound" @click="reloadNuxtApp()">Yeniden dene</BaseButton>
+        <BaseButton
+          :variant="isNotFound ? 'primary' : 'secondary'"
+          @click="clearError({ redirect: '/' })"
+        >
+          Ana sayfaya dön
+        </BaseButton>
+        <BaseButton
+          v-if="isNotFound"
+          variant="secondary"
+          @click="clearError({ redirect: '/arama' })"
+        >
           Ürünlere bak
         </BaseButton>
       </div>
