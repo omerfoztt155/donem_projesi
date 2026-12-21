@@ -29,6 +29,7 @@ const tokens = [
 ] as const
 
 const text = ref('')
+const fieldValue = ref('')
 const checked = ref(true)
 const color = ref('mavi')
 const size = ref('38')
@@ -179,6 +180,17 @@ function toggleFavorite({ slug }: ProductSummary) {
           title="Açık filtre grubu"
           :options="sampleFilters.categories"
         />
+        <FormField v-model="fieldValue" label="Form alanı" hint="Yardımcı açıklama" />
+        <FormField
+          model-value="yanlis@"
+          label="Hatalı form alanı"
+          error="Geçerli bir e-posta yaz."
+        />
+        <FormField model-value="pasif" label="Pasif form alanı" disabled />
+        <div class="space-y-3">
+          <FormAlert>Örnek hata uyarısı</FormAlert>
+          <FormAlert tone="success">Örnek başarı mesajı</FormAlert>
+        </div>
         <FilterGroup title="Kapalı filtre grubu" :open="false" :options="sampleFilters.brands" />
       </div>
       <div class="grid max-w-3xl grid-cols-2 gap-4 md:grid-cols-4">
@@ -216,6 +228,17 @@ function toggleFavorite({ slug }: ProductSummary) {
           <p class="mt-2 text-sm text-muted">Rengi, atomlar bölümündeki seçimle değişir.</p>
         </div>
       </div>
+      <h3>Hesap formları</h3>
+      <p class="text-sm text-muted">
+        Formlar gerçek auth store'u kullanır; boş gönderince doğrulama hataları görünür. Hesap özeti
+        yalnızca giriş yapılmışken çizilir.
+      </p>
+      <div class="grid items-start gap-8 md:grid-cols-3">
+        <LoginForm />
+        <RegisterForm />
+        <PasswordResetForm />
+      </div>
+      <AccountSummary />
     </section>
   </div>
 </template>

@@ -105,7 +105,7 @@ function onFocusOut(event: FocusEvent) {
       />
 
       <div class="-mr-2 flex">
-        <NuxtLink to="/giris" class="p-2" aria-label="Giriş yap">
+        <NuxtLink to="/hesap" class="p-2" aria-label="Hesabım">
           <BaseIcon name="user" />
         </NuxtLink>
         <NuxtLink to="/favoriler" class="p-2" aria-label="Favorilerim">
