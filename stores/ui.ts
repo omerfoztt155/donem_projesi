@@ -8,6 +8,9 @@ export const useUiStore = defineStore('ui', () => {
   const quickAdd = ref<{ product: ProductSummary; colorSlug: string } | null>(null)
   /** Sepet ve favoriler localStorage'dan okunduğunda true olur */
   const storageReady = ref(false)
+  const auth = useAuthStore()
+  /** Sepet ve favoriler gösterilebilir: misafirse localStorage, giriş yapmışsa Firestore okundu */
+  const userDataReady = computed(() => storageReady.value && auth.ready && !auth.syncing)
 
   const cartOpen = computed(() => openPanel.value === 'cart')
   const mobileMenuOpen = computed(() => openPanel.value === 'mobile-menu')
@@ -31,6 +34,7 @@ export const useUiStore = defineStore('ui', () => {
     openPanel,
     quickAdd,
     storageReady,
+    userDataReady,
     cartOpen,
     mobileMenuOpen,
     filtersOpen,

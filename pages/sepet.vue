@@ -10,7 +10,7 @@ const ui = useUiStore()
     <PageBreadcrumb :items="[{ label: 'Ana Sayfa', to: '/' }, { label: 'Sepetim' }]" />
     <h1 class="mt-3 text-3xl md:text-4xl">Sepetim</h1>
 
-    <div v-if="!ui.storageReady" class="py-16 text-center"><BaseSpinner /></div>
+    <div v-if="!ui.userDataReady" class="py-16 text-center"><BaseSpinner /></div>
 
     <EmptyState
       v-else-if="cart.items.length === 0"

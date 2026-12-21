@@ -8,11 +8,11 @@ const ui = useUiStore()
 // Favoriler tarayıcıda durur; okunmadan istek atılmaz.
 const { data, status, error, refresh } = useAsyncData(
   'favorites',
-  () => (ui.storageReady ? api.getProductsBySlugs(favorites.slugs) : Promise.resolve([])),
-  { lazy: true, watch: [() => ui.storageReady] },
+  () => (ui.userDataReady ? api.getProductsBySlugs(favorites.slugs) : Promise.resolve([])),
+  { lazy: true, watch: [() => ui.userDataReady] },
 )
 
-const loading = computed(() => !ui.storageReady || status.value === 'pending')
+const loading = computed(() => !ui.userDataReady || status.value === 'pending')
 // Kalbe basınca ürün yeni istek beklemeden listeden çıkar.
 const products = computed(() =>
   favorites.slugs.flatMap((slug) => data.value?.filter((product) => product.slug === slug) ?? []),

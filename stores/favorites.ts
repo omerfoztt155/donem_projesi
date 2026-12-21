@@ -9,5 +9,9 @@ export const useFavoritesStore = defineStore('favorites', () => {
       : [...slugs.value, slug]
   }
 
-  return { slugs, count, toggle }
+  function clear() {
+    slugs.value = []
+  }
+
+  return { slugs, count, toggle, clear }
 })
