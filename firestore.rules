@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// Koyverse Firestore kuralları
+// Her kullanıcı yalnızca kendi uid'siyle adlandırılmış belgeleri okuyup yazabilir.
+// Kural, istemciye güvenmez: belgenin alanları ve boyutları burada da denetlenir.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Giriş yapmış ve istenen belge kendisine ait mi?
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Belgede tam olarak bu alanlar var mı? (fazlası veya eksiği reddedilir)
+    function hasExactly(fields) {
+      return request.resource.data.keys().hasOnly(fields)
+        && request.resource.data.keys().hasAll(fields);
+    }
+
+    // users/{uid}: kayıtta oluşturulan profil
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+        && hasExactly(['displayName', 'email', 'createdAt'])
+        && validName(request.resource.data.displayName)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time;
+
+      // Yalnızca ad değiştirilebilir; e-posta ve kayıt tarihi sabittir.
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+        && validName(request.resource.data.displayName);
+
+      allow delete: if false;
+
+      function validName(name) {
+        return name is string && name.size() >= 2 && name.size() <= 50;
+      }
+    }
+
+    // carts/{uid}: kullanıcının sepeti, en fazla 50 satır
+    match /carts/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && hasExactly(['items', 'updatedAt'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 50
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // favorites/{uid}: favori ürün slug'ları, en fazla 200
+    match /favorites/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && hasExactly(['slugs', 'updatedAt'])
+        && request.resource.data.slugs is list
+        && request.resource.data.slugs.size() <= 200
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // Yukarıda adı geçmeyen her yol kapalıdır.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
