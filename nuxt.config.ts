@@ -8,11 +8,22 @@ export default defineNuxtConfig({
 
   // .env içindeki NUXT_PUBLIC_API_BASE bu değerin yerine geçer.
   runtimeConfig: {
-    public: { apiBase: 'http://localhost:3001/api' },
+    public: {
+      apiBase: 'http://localhost:3001/api',
+      // Değerler .env'deki NUXT_PUBLIC_FIREBASE_* değişkenlerinden gelir; koda yazılmaz.
+      firebaseApiKey: '',
+      firebaseAuthDomain: '',
+      firebaseProjectId: '',
+      firebaseStorageBucket: '',
+      firebaseMessagingSenderId: '',
+      firebaseAppId: '',
+      // true: yerel Firebase emülatörüne bağlanır (npm run emulators)
+      firebaseEmulator: false,
+    },
   },
 
   // Katalog sayfaları arama motorları ve hızlı ilk açılış için sunucuda çizilir (SSR).
-  // Sepet ve favoriler kişiye özeldir; yalnızca tarayıcıda çizilir (CSR).
+  // Sepet, favoriler ve hesap sayfaları kişiye özeldir; yalnızca tarayıcıda çizilir (CSR).
   routeRules: {
     '/': { ssr: true },
     '/kadin': { ssr: true },
@@ -25,6 +36,10 @@ export default defineNuxtConfig({
     '/urun/**': { ssr: true },
     '/sepet': { ssr: false },
     '/favoriler': { ssr: false },
+    '/giris': { ssr: false },
+    '/kayit': { ssr: false },
+    '/sifremi-unuttum': { ssr: false },
+    '/hesap/**': { ssr: false },
   },
 
   css: ['@fontsource/stix-two-text/500-italic.css', '~/assets/css/main.css'],
