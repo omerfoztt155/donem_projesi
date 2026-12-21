@@ -45,7 +45,9 @@ watch(
         />
       </aside>
 
-      <section aria-label="Ürün listesi" class="min-w-0 space-y-5">
+      <section aria-labelledby="product-list-heading" class="min-w-0 space-y-5">
+        <!-- Mobilde filtre başlığı gizli olduğundan başlık sırası h1 → h2 → h3 kalsın diye -->
+        <h2 id="product-list-heading" class="sr-only">Ürün listesi</h2>
         <div class="flex flex-wrap items-center gap-3">
           <BaseButton
             variant="secondary"
@@ -56,7 +58,13 @@ watch(
             Filtrele
           </BaseButton>
           <p aria-live="polite" class="max-lg:order-last max-lg:w-full">
-            {{ products.loading ? 'Ürünler yükleniyor' : `${total} ürün listeleniyor` }}
+            {{
+              products.loading
+                ? 'Ürünler yükleniyor'
+                : products.error
+                  ? ''
+                  : `${total} ürün listeleniyor`
+            }}
           </p>
           <BaseSelect
             class="ml-auto"
