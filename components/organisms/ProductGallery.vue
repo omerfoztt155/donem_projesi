@@ -29,7 +29,7 @@ function move(step: number) {
     class="flex flex-col gap-3 md:flex-row-reverse"
   >
     <div class="relative grow border-2 border-primary bg-panel">
-      <BaseProductImage :src="current.src" :alt="current.alt" :zoom="current.zoom" />
+      <BaseProductImage :src="current.src" :alt="current.alt" :zoom="current.zoom" eager />
       <template v-if="images.length > 1">
         <button
           type="button"

@@ -30,7 +30,10 @@ function move(step: number) {
       <img
         :src="banner.image.src"
         :alt="banner.image.alt"
+        width="1280"
+        height="860"
         :loading="bannerIndex === 0 ? 'eager' : 'lazy'"
+        :fetchpriority="bannerIndex === 0 ? 'high' : undefined"
         class="h-60 w-full object-cover md:h-full"
         :class="{
           'md:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]': banner.theme === 'dark',
