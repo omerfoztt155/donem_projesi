@@ -17,6 +17,38 @@ service cloud.firestore {
         && request.resource.data.keys().hasAll(fields);
     }
 
+    // Teslimat adresi: siparişte ve kayıtlı adreslerde aynı biçim
+    function validAddress(address) {
+      let fields = ['title', 'fullName', 'phone', 'city', 'district', 'line', 'postalCode'];
+      return address is map
+        && address.keys().hasOnly(fields)
+        && address.keys().hasAll(fields)
+        && address.title is string && address.title.size() <= 20
+        && address.fullName is string && address.fullName.size() >= 2 && address.fullName.size() <= 50
+        && address.phone is string && address.phone.matches('^05[0-9]{9}$')
+        && address.city is string && address.city.size() <= 40
+        && address.district is string && address.district.size() <= 40
+        && address.line is string && address.line.size() >= 10 && address.line.size() <= 200
+        && address.postalCode is string && address.postalCode.matches('^[0-9]{5}$');
+    }
+
+    // Sipariş tutarları kendi içinde tutarlı olmalı: toplam = ürünler - indirim + kargo
+    function validTotals(totals, shipping) {
+      let fields = ['subtotal', 'discount', 'shipping', 'total'];
+      return totals is map
+        && totals.keys().hasOnly(fields)
+        && totals.keys().hasAll(fields)
+        && totals.subtotal is number && totals.subtotal >= 0
+        && totals.discount is number && totals.discount >= 0
+        && totals.shipping is number && totals.shipping >= 0
+        && totals.total == totals.subtotal - totals.discount + totals.shipping
+        && shipping is map
+        && shipping.keys().hasOnly(['method', 'label', 'fee'])
+        && shipping.method in ['standard', 'express']
+        && shipping.label is string
+        && shipping.fee == totals.shipping;
+    }
+
     // users/{uid}: kayıtta oluşturulan profil
     match /users/{uid} {
       allow read: if isOwner(uid);
@@ -57,6 +89,61 @@ service cloud.firestore {
         && request.resource.data.slugs is list
         && request.resource.data.slugs.size() <= 200
         && request.resource.data.updatedAt == request.time;
+    }
+
+    // orders/{orderId}: sipariş. Belge kimliği rastgeledir, sahibi userId alanındadır.
+    match /orders/{orderId} {
+      // Liste sorgusu da yalnızca where('userId', '==', uid) ile çalışır.
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+
+      // Kart bilgisi yazılamaz: ödeme alanında yalnızca yöntem bulunur.
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && hasExactly(['userId', 'items', 'address', 'shipping', 'payment', 'totals', 'status', 'createdAt'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1
+        && request.resource.data.items.size() <= 50
+        && validAddress(request.resource.data.address)
+        && request.resource.data.payment == { 'method': 'card' }
+        && validTotals(request.resource.data.totals, request.resource.data.shipping)
+        && request.resource.data.status == 'received'
+        && request.resource.data.createdAt == request.time;
+
+      // Verilen sipariş değiştirilemez ve silinemez.
+      allow update, delete: if false;
+    }
+
+    // users/{uid}/addresses/{addressId}: kayıtlı teslimat adresleri
+    match /users/{uid}/addresses/{addressId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validAddress(request.resource.data);
+    }
+
+    // reviews/{productSlug_uid}: ürün yorumları. Herkes okur, yalnızca sahibi yazar ve siler.
+    // Belge kimliği ürün ve kullanıcıdan oluştuğu için her kullanıcı bir ürüne tek yorum yazar.
+    match /reviews/{reviewId} {
+      allow read: if true;
+
+      allow create, update: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && reviewId == request.resource.data.productSlug + '_' + request.auth.uid
+        && (resource == null || resource.data.userId == request.auth.uid)
+        && hasExactly(['productSlug', 'productName', 'userId', 'displayName', 'rating', 'text', 'createdAt'])
+        && request.resource.data.productSlug is string
+        && request.resource.data.productName is string
+        && request.resource.data.productName.size() <= 120
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 50
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 10
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.createdAt == request.time;
+
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
     }
 
     // Yukarıda adı geçmeyen her yol kapalıdır.

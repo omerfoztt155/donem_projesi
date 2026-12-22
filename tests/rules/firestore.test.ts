@@ -5,7 +5,18 @@ import {
   initializeTestEnvironment,
   type RulesTestEnvironment,
 } from '@firebase/rules-unit-testing'
-import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  serverTimestamp,
+  setDoc,
+  updateDoc,
+  where,
+} from 'firebase/firestore'
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest'
 
 let env: RulesTestEnvironment
@@ -20,6 +31,27 @@ const favorites = (slugs: string[] = ['urun']) => ({ slugs, updatedAt: serverTim
 const profile = (extra: Record<string, unknown> = {}) => ({
   displayName: 'Ayşe Yılmaz',
   email: 'ayse@example.com',
+  createdAt: serverTimestamp(),
+  ...extra,
+})
+
+const address = {
+  title: 'Ev',
+  fullName: 'Ayşe Yılmaz',
+  phone: '05321234567',
+  city: 'İstanbul',
+  district: 'Kadıköy',
+  line: 'Örnek Mahallesi, Deneme Sokak No: 1',
+  postalCode: '34710',
+}
+const order = (extra: Record<string, unknown> = {}) => ({
+  userId: 'ayse',
+  items: [cartLine],
+  address,
+  shipping: { method: 'standard', label: 'Standart kargo', fee: 89 },
+  payment: { method: 'card' },
+  totals: { subtotal: 1200, discount: 200, shipping: 89, total: 1089 },
+  status: 'received',
   createdAt: serverTimestamp(),
   ...extra,
 })
@@ -104,9 +136,121 @@ describe('users', () => {
   })
 })
 
+describe('orders', () => {
+  it('kullanıcı kendi siparişini oluşturup okuyabilir', async () => {
+    await assertSucceeds(setDoc(doc(ayse(), 'orders/o1'), order()))
+    await assertSucceeds(getDoc(doc(ayse(), 'orders/o1')))
+  })
+
+  it('başkası adına sipariş oluşturulamaz, başkasının siparişi okunamaz', async () => {
+    await assertFails(setDoc(doc(mehmet(), 'orders/o2'), order()))
+    await assertSucceeds(setDoc(doc(ayse(), 'orders/o1'), order()))
+    await assertFails(getDoc(doc(mehmet(), 'orders/o1')))
+    await assertFails(getDoc(doc(guest(), 'orders/o1')))
+  })
+
+  it('liste sorgusu yalnızca kendi siparişleriyle sınırlıysa çalışır', async () => {
+    await assertSucceeds(
+      getDocs(query(collection(ayse(), 'orders'), where('userId', '==', 'ayse'))),
+    )
+    await assertFails(getDocs(collection(ayse(), 'orders')))
+  })
+
+  it('sipariş değiştirilemez ve silinemez', async () => {
+    await assertSucceeds(setDoc(doc(ayse(), 'orders/o1'), order()))
+    await assertFails(updateDoc(doc(ayse(), 'orders/o1'), { status: 'shipped' }))
+    await assertFails(deleteDoc(doc(ayse(), 'orders/o1')))
+  })
+
+  it('kart bilgisi, tutarsız toplam, boş sepet ve hatalı adres reddedilir', async () => {
+    const refFor = () => doc(ayse(), 'orders/o3')
+    await assertFails(
+      setDoc(refFor(), order({ payment: { method: 'card', number: '4242424242424242' } })),
+    )
+    await assertFails(
+      setDoc(
+        refFor(),
+        order({ totals: { subtotal: 1200, discount: 200, shipping: 89, total: 1 } }),
+      ),
+    )
+    await assertFails(setDoc(refFor(), order({ items: [] })))
+    await assertFails(setDoc(refFor(), order({ address: { ...address, phone: '123' } })))
+    await assertFails(setDoc(refFor(), order({ status: 'shipped' })))
+  })
+})
+
+describe('addresses', () => {
+  it('kullanıcı kendi adresini ekler, günceller, okur ve siler', async () => {
+    const ref = () => doc(ayse(), 'users/ayse/addresses/a1')
+    await assertSucceeds(setDoc(ref(), address))
+    await assertSucceeds(setDoc(ref(), { ...address, title: 'İş' }))
+    await assertSucceeds(getDocs(collection(ayse(), 'users/ayse/addresses')))
+    await assertSucceeds(deleteDoc(ref()))
+  })
+
+  it('başkasının adresleri okunamaz ve yazılamaz', async () => {
+    await assertSucceeds(setDoc(doc(ayse(), 'users/ayse/addresses/a1'), address))
+    await assertFails(getDocs(collection(mehmet(), 'users/ayse/addresses')))
+    await assertFails(setDoc(doc(mehmet(), 'users/ayse/addresses/a2'), address))
+    await assertFails(deleteDoc(doc(mehmet(), 'users/ayse/addresses/a1')))
+    await assertFails(getDocs(collection(guest(), 'users/ayse/addresses')))
+  })
+
+  it('hatalı veya fazla alanlı adres reddedilir', async () => {
+    const ref = doc(ayse(), 'users/ayse/addresses/a1')
+    await assertFails(setDoc(ref, { ...address, postalCode: '12' }))
+    await assertFails(setDoc(ref, { ...address, note: 'fazla' }))
+  })
+})
+
+const review = (extra: Record<string, unknown> = {}) => ({
+  productSlug: 'urun',
+  productName: 'Örnek Ürün',
+  userId: 'ayse',
+  displayName: 'Ayşe Yılmaz',
+  rating: 5,
+  text: 'Rahat ve kalıbı tam oturuyor.',
+  createdAt: serverTimestamp(),
+  ...extra,
+})
+
+describe('reviews', () => {
+  it('kullanıcı yorum yazar, düzenler ve siler; herkes okur', async () => {
+    const ref = () => doc(ayse(), 'reviews/urun_ayse')
+    await assertSucceeds(setDoc(ref(), review()))
+    await assertSucceeds(setDoc(ref(), review({ rating: 4 })))
+    await assertSucceeds(getDoc(doc(guest(), 'reviews/urun_ayse')))
+    await assertSucceeds(
+      getDocs(query(collection(guest(), 'reviews'), where('productSlug', '==', 'urun'))),
+    )
+    await assertSucceeds(deleteDoc(ref()))
+  })
+
+  it('başkası adına yorum yazılamaz, başkasının yorumu silinemez', async () => {
+    await assertFails(setDoc(doc(mehmet(), 'reviews/urun_ayse'), review()))
+    await assertFails(setDoc(doc(mehmet(), 'reviews/urun_mehmet'), review()))
+    await assertFails(setDoc(doc(guest(), 'reviews/urun_ayse'), review()))
+    await assertSucceeds(setDoc(doc(ayse(), 'reviews/urun_ayse'), review()))
+    await assertFails(deleteDoc(doc(mehmet(), 'reviews/urun_ayse')))
+  })
+
+  it('belge kimliği ürün ve kullanıcıyla eşleşmeli', async () => {
+    await assertFails(setDoc(doc(ayse(), 'reviews/rastgele'), review()))
+    await assertFails(setDoc(doc(ayse(), 'reviews/baska_ayse'), review()))
+  })
+
+  it('geçersiz puan, kısa metin ve fazla alan reddedilir', async () => {
+    const ref = () => doc(ayse(), 'reviews/urun_ayse')
+    await assertFails(setDoc(ref(), review({ rating: 6 })))
+    await assertFails(setDoc(ref(), review({ rating: 4.5 })))
+    await assertFails(setDoc(ref(), review({ text: 'kısa' })))
+    await assertFails(setDoc(ref(), review({ verified: true })))
+  })
+})
+
 describe('diğer yollar', () => {
   it('kurallarda adı geçmeyen koleksiyon kapalıdır', async () => {
-    await assertFails(setDoc(doc(ayse(), 'orders/1'), { total: 1 }))
-    await assertFails(getDoc(doc(ayse(), 'orders/1')))
+    await assertFails(setDoc(doc(ayse(), 'gizli/1'), { total: 1 }))
+    await assertFails(getDoc(doc(ayse(), 'gizli/1')))
   })
 })
