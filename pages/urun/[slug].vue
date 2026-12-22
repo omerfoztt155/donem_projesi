@@ -56,6 +56,16 @@ useSeoMeta({
       <PageBreadcrumb :items="breadcrumb" />
       <ProductDetail :product="product" :brand="extras?.brand" />
     </div>
+    <!-- Yorumlar Firestore'dan ve oturuma göre değişir; yalnızca tarayıcıda çizilir. -->
+    <ClientOnly>
+      <ProductReviews :product="{ slug: product.slug, name: productTitle(product) }" />
+      <template #fallback>
+        <section aria-label="Yorumlar yükleniyor" class="space-y-4">
+          <h2 class="text-2xl md:text-3xl">Yorumlar</h2>
+          <BaseSkeleton v-for="n in 2" :key="n" class="h-20 w-full" />
+        </section>
+      </template>
+    </ClientOnly>
     <ProductShelf
       v-if="extras && extras.related.length > 0"
       title="Benzer ürünler"

@@ -5,7 +5,7 @@ import {
   signOut,
   updateProfile,
 } from 'firebase/auth'
-import { doc, serverTimestamp, setDoc, waitForPendingWrites } from 'firebase/firestore'
+import { doc, serverTimestamp, setDoc, updateDoc, waitForPendingWrites } from 'firebase/firestore'
 import type { RegisterInput, User, UserProfileDocument } from '~/types/user'
 
 const UNAVAILABLE = 'Giriş sistemi şu an kullanılamıyor: Firebase ayarları eksik.'
@@ -112,6 +112,19 @@ export const useAuthStore = defineStore('auth', () => {
     })
   }
 
+  /** Profildeki adı hem Firebase Auth'ta hem users/{uid} belgesinde günceller. */
+  function updateDisplayName(displayName: string) {
+    return run(async () => {
+      const { auth, db } = nuxtApp.$firebase!
+      const current = auth.currentUser
+      if (!current || !user.value) throw new Error('not-signed-in')
+      const name = displayName.trim()
+      await updateProfile(current, { displayName: name })
+      await updateDoc(doc(db, 'users', current.uid), { displayName: name })
+      user.value = { ...user.value, displayName: name }
+    })
+  }
+
   function clearError() {
     error.value = null
   }
@@ -131,6 +144,7 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     logout,
     resetPassword,
+    updateDisplayName,
     clearError,
   }
 })
