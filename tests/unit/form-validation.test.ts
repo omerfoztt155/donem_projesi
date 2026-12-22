@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
+  choiceError,
   confirmPasswordError,
   displayNameError,
   emailError,
+  messageError,
   newPasswordError,
   requiredPasswordError,
   safeRedirect,
@@ -36,6 +38,20 @@ describe('form doğrulama', () => {
     expect(displayNameError(' A ')).not.toBe('')
     expect(displayNameError('x'.repeat(51))).not.toBe('')
     expect(displayNameError('Ayşe')).toBe('')
+  })
+})
+
+describe('iletişim formu', () => {
+  it('mesaj 20-1000 karakter', () => {
+    expect(messageError('   ')).not.toBe('')
+    expect(messageError('kısa mesaj')).not.toBe('')
+    expect(messageError('x'.repeat(1001))).not.toBe('')
+    expect(messageError('Siparişim hakkında bir sorum var.')).toBe('')
+  })
+
+  it('konu seçilmeli', () => {
+    expect(choiceError('', 'Bir konu')).toBe('Bir konu seç.')
+    expect(choiceError('order', 'Bir konu')).toBe('')
   })
 })
 

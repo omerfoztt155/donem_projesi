@@ -1,4 +1,4 @@
-import type { NavGroup, NavItem } from '~/types/ui'
+import type { NavGroup, NavItem, NavLink } from '~/types/ui'
 
 function genderGroups(gender: 'women' | 'men' | 'kids'): NavGroup[] {
   const link = (label: string, category: string) => ({
@@ -61,4 +61,18 @@ export const footerNavigation: NavGroup[] = [
       { label: 'Kullanım Koşulları', to: '/kullanim-kosullari' },
     ],
   },
+]
+
+/** Bilgilendirme sayfalarının yan menüsü: alt bilgideki Yardım ve Kurumsal bağlantıları */
+export const infoNavigation: NavLink[] = footerNavigation
+  .filter((group) => group.title !== 'Alışveriş')
+  .flatMap((group) => group.links)
+
+/** Hesap alanının yan menüsü */
+export const accountNavigation: NavLink[] = [
+  { label: 'Profilim', to: '/hesap' },
+  { label: 'Siparişlerim', to: '/hesap/siparisler' },
+  { label: 'Adreslerim', to: '/hesap/adresler' },
+  { label: 'Yorumlarım', to: '/hesap/yorumlar' },
+  { label: 'Favorilerim', to: '/favoriler' },
 ]
