@@ -21,7 +21,7 @@ function submit() {
       :aria-label="placeholder"
       maxlength="100"
     />
-    <button type="submit" aria-label="Ara" class="absolute inset-y-0 right-0 px-3 text-primary">
+    <button type="submit" aria-label="Ara" class="absolute inset-y-0 right-0 px-3 text-ink">
       <BaseIcon name="search" />
     </button>
   </form>
