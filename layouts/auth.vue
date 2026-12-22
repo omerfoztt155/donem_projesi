@@ -10,5 +10,6 @@
         <slot />
       </div>
     </main>
+    <ToastHost />
   </div>
 </template>

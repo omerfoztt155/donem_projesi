@@ -11,6 +11,8 @@ export type IconName =
   | 'plus'
   | 'minus'
   | 'trash'
+  | 'check'
+  | 'lock'
 
 export type ButtonVariant = 'primary' | 'accent' | 'secondary'
 

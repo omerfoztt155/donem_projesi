@@ -1,11 +1,13 @@
 import type { ProductSummary } from '~/types/catalog'
 
-type Panel = 'cart' | 'mobile-menu' | 'filters' | 'quick-add'
+type Panel = 'cart' | 'mobile-menu' | 'filters' | 'quick-add' | 'login'
 
 export const useUiStore = defineStore('ui', () => {
   // Tek değer tutulduğu için iki panel aynı anda açık kalamaz.
   const openPanel = ref<Panel | null>(null)
   const quickAdd = ref<{ product: ProductSummary; colorSlug: string } | null>(null)
+  /** Giriş penceresinden sonra gidilecek adres */
+  const loginRedirect = ref('/hesap')
   /** Sepet ve favoriler localStorage'dan okunduğunda true olur */
   const storageReady = ref(false)
   const auth = useAuthStore()
@@ -16,6 +18,7 @@ export const useUiStore = defineStore('ui', () => {
   const mobileMenuOpen = computed(() => openPanel.value === 'mobile-menu')
   const filtersOpen = computed(() => openPanel.value === 'filters')
   const quickAddOpen = computed(() => openPanel.value === 'quick-add')
+  const loginOpen = computed(() => openPanel.value === 'login')
 
   function open(panel: Panel) {
     openPanel.value = panel
@@ -26,6 +29,12 @@ export const useUiStore = defineStore('ui', () => {
     open('quick-add')
   }
 
+  /** Giriş gerektiren bir işlemde sayfadan ayrılmadan giriş penceresini açar. */
+  function openLogin(redirect: string) {
+    loginRedirect.value = redirect
+    open('login')
+  }
+
   function close() {
     openPanel.value = null
   }
@@ -33,14 +42,17 @@ export const useUiStore = defineStore('ui', () => {
   return {
     openPanel,
     quickAdd,
+    loginRedirect,
     storageReady,
     userDataReady,
     cartOpen,
     mobileMenuOpen,
     filtersOpen,
     quickAddOpen,
+    loginOpen,
     open,
     openQuickAdd,
+    openLogin,
     close,
   }
 })

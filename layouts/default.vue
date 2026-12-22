@@ -7,5 +7,7 @@
     <AppFooter :groups="footerNavigation" />
     <CartDrawer />
     <QuickAddDrawer />
+    <LoginModal />
+    <ToastHost />
   </div>
 </template>

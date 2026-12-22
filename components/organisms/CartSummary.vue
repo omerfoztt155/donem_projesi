@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const cart = useCartStore()
+const auth = useAuthStore()
+const ui = useUiStore()
 </script>
 
 <template>
@@ -26,7 +28,12 @@ const cart = useCartStore()
     <p v-if="cart.shipping > 0" class="mt-3 text-sm text-muted">
       {{ formatPrice(FREE_SHIPPING_LIMIT - cart.total) }} daha eklersen kargo ücretsiz.
     </p>
-    <!-- Ödeme sayfası eklenince /odeme bağlantısına dönüşecek. -->
-    <BaseButton class="mt-5" variant="accent" block disabled>Ödeme yakında</BaseButton>
+    <!-- Ödeme giriş ister: misafir sayfadan ayrılmadan giriş penceresini görür. -->
+    <BaseButton v-if="auth.isLoggedIn" to="/odeme" class="mt-5" variant="accent" block>
+      Ödemeye geç
+    </BaseButton>
+    <BaseButton v-else class="mt-5" variant="accent" block @click="ui.openLogin('/odeme')">
+      Ödemeye geç
+    </BaseButton>
   </section>
 </template>
