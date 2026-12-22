@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { CartItem } from '~/types/cart'
 import type { ProductFilterSelection, ProductSummary } from '~/types/catalog'
+import type { Address, CheckoutStep, Order } from '~/types/order'
+import type { Review } from '~/types/review'
 import type { IconName } from '~/types/ui'
 
 useSeoMeta({
@@ -22,6 +24,8 @@ const icons: IconName[] = [
   'plus',
   'minus',
   'trash',
+  'check',
+  'lock',
 ]
 const tokens = [
   ['Zemin', 'bg-surface'],
@@ -34,6 +38,43 @@ const tokens = [
 
 const text = ref('')
 const fieldValue = ref('')
+const longText = ref('')
+const radio = ref<'a' | 'b'>('a')
+const modalOpen = ref(false)
+const toast = useToast()
+const sampleAddress: Address = {
+  title: 'Ev',
+  fullName: 'Ayşe Yılmaz',
+  phone: '05321234567',
+  city: 'İstanbul',
+  district: 'Kadıköy',
+  line: 'Örnek Mahallesi, Deneme Sokak No: 1 D: 2',
+  postalCode: '34710',
+}
+const lastForm = ref('')
+const rating = ref(0)
+const sampleReview: Review = {
+  id: 'ornek_u1',
+  productSlug: 'ornek',
+  productName: 'Örnek Ürün',
+  userId: 'u1',
+  displayName: 'Ayşe Y.',
+  rating: 4,
+  text: 'Kalıbı tam oturdu, gün boyu rahat ettim.',
+  createdAt: new Date('2026-11-02'),
+}
+const sampleOrder: Order = {
+  id: 'ornekSiparis1',
+  userId: 'u1',
+  items: [],
+  address: sampleAddress,
+  shipping: { method: 'standard', label: 'Standart kargo', fee: 0 },
+  payment: { method: 'card' },
+  totals: { subtotal: 2400, discount: 300, shipping: 0, total: 2100 },
+  status: 'received',
+  createdAt: new Date('2026-11-20'),
+}
+const stepDemo = ref<CheckoutStep>('shipping')
 const checked = ref(true)
 const color = ref('mavi')
 const size = ref('38')
@@ -86,7 +127,7 @@ function toggleFavorite({ slug }: ProductSummary) {
     </div>
 
     <section class="space-y-6">
-      <h2 class="text-2xl text-primary">Token'lar</h2>
+      <h2 class="text-2xl">Token'lar</h2>
       <ul class="flex flex-wrap gap-4">
         <li v-for="[label, className] in tokens" :key="label" class="text-center text-sm">
           <span class="mb-1 block h-14 w-24 border-2 border-ink" :class="className" />{{ label }}
@@ -95,7 +136,7 @@ function toggleFavorite({ slug }: ProductSummary) {
     </section>
 
     <section class="space-y-6">
-      <h2 class="text-2xl text-primary">Atomlar</h2>
+      <h2 class="text-2xl">Atomlar</h2>
 
       <div class="flex flex-wrap items-center gap-3">
         <BaseButton>Ana</BaseButton>
@@ -151,11 +192,27 @@ function toggleFavorite({ slug }: ProductSummary) {
         <BaseSelect v-model="sortValue" :options="sortOptions" aria-label="Seçim kutusu" />
         <BaseSelect v-model="sortValue" :options="sortOptions" disabled aria-label="Pasif seçim" />
       </div>
+      <div class="grid gap-3 md:grid-cols-3">
+        <BaseTextarea v-model="longText" placeholder="Çok satırlı alan" aria-label="Metin alanı" />
+        <BaseTextarea model-value="hatalı metin" invalid aria-label="Hatalı metin alanı" />
+        <BaseTextarea model-value="pasif" disabled aria-label="Pasif metin alanı" />
+      </div>
+      <fieldset class="grid max-w-xl gap-3 sm:grid-cols-2">
+        <legend class="mb-2 font-bold">Seçenek kartları</legend>
+        <BaseRadio v-model="radio" name="demo" value="a">Birinci seçenek</BaseRadio>
+        <BaseRadio v-model="radio" name="demo" value="b">İkinci seçenek</BaseRadio>
+      </fieldset>
+      <div class="flex flex-wrap items-center gap-6">
+        <BaseRating :value="4.5" />
+        <BaseRating :value="3" size="sm" />
+        <BaseRating v-model="rating" label="Örnek puan" />
+        <span class="text-sm text-muted">Seçilen: {{ rating }}</span>
+      </div>
       <BaseSkeleton class="h-6 w-60" />
     </section>
 
     <section class="space-y-6">
-      <h2 class="text-2xl text-primary">Moleküller</h2>
+      <h2 class="text-2xl">Moleküller</h2>
       <div class="grid items-start gap-6 md:grid-cols-2">
         <div>
           <SearchBar v-model="searchTerm" @search="lastSearch = $event" />
@@ -191,6 +248,46 @@ function toggleFavorite({ slug }: ProductSummary) {
           error="Geçerli bir e-posta yaz."
         />
         <FormField model-value="pasif" label="Pasif form alanı" disabled />
+        <FormField
+          v-model="longText"
+          label="Çok satırlı form alanı"
+          type="textarea"
+          hint="En az 20 karakter."
+        />
+        <div>
+          <AccordionItem title="Kapalı akordeon">Açılınca görünen metin.</AccordionItem>
+          <AccordionItem title="Açık akordeon" open>Varsayılan olarak açık.</AccordionItem>
+        </div>
+        <div class="space-y-4">
+          <CheckoutSteps
+            :steps="CHECKOUT_STEPS"
+            :current="stepDemo"
+            :completed="stepDemo === 'payment' ? ['address', 'shipping'] : ['address']"
+            @select="stepDemo = $event"
+          />
+          <CheckoutSteps :steps="CHECKOUT_STEPS" current="address" />
+        </div>
+        <AddressCard :address="sampleAddress">
+          <template #actions
+            ><button type="button" class="text-sm underline">Düzenle</button></template
+          >
+        </AddressCard>
+        <OrderSummary
+          :items="[cartLine]"
+          :totals="{ subtotal: 6998, discount: 1400, shipping: 0, total: 5598 }"
+        />
+        <div class="flex flex-wrap gap-3">
+          <BaseButton variant="secondary" @click="modalOpen = true">Pencereyi aç</BaseButton>
+          <BaseButton variant="secondary" @click="toast.show('Örnek başarı bildirimi')">
+            Bildirim
+          </BaseButton>
+          <BaseButton variant="secondary" @click="toast.show('Örnek hata bildirimi', 'danger')">
+            Hata bildirimi
+          </BaseButton>
+          <ModalDialog :open="modalOpen" title="Örnek pencere" @close="modalOpen = false">
+            <p>Esc veya dışarı tıklama ile kapanır.</p>
+          </ModalDialog>
+        </div>
         <div class="space-y-3">
           <FormAlert>Örnek hata uyarısı</FormAlert>
           <FormAlert tone="success">Örnek başarı mesajı</FormAlert>
@@ -206,10 +303,17 @@ function toggleFavorite({ slug }: ProductSummary) {
           :image="colorImage(product.images[0]!, product.colors[0]?.slug)"
         />
       </div>
+      <div class="grid max-w-4xl items-start gap-6 md:grid-cols-2">
+        <ReviewItem :review="sampleReview" />
+        <ReviewItem :review="sampleReview" title="Ürün adıyla">
+          <template #actions><BaseButton variant="secondary">Sil</BaseButton></template>
+        </ReviewItem>
+        <div class="relative"><OrderListItem :order="sampleOrder" /></div>
+      </div>
     </section>
 
     <section class="space-y-6">
-      <h2 class="text-2xl text-primary">Organizmalar</h2>
+      <h2 class="text-2xl">Organizmalar</h2>
       <BaseButton variant="accent" @click="ui.open('cart')">Sepet çekmecesini aç</BaseButton>
       <p class="text-sm text-muted">
         Buradaki örnekler gerçek sepete eklenmez. Son tıklanan: {{ lastAdded || 'yok' }}. Çalışan
@@ -243,6 +347,43 @@ function toggleFavorite({ slug }: ProductSummary) {
         <PasswordResetForm />
       </div>
       <AccountSummary />
+      <h3>Ödeme formları</h3>
+      <p class="text-sm text-muted">Son gönderilen: {{ lastForm || 'yok' }}</p>
+      <div class="grid items-start gap-8 lg:grid-cols-2">
+        <AddressForm submit-label="Adresi kaydet" @submit="lastForm = `adres: ${$event.city}`" />
+        <PaymentForm :amount="1999" @submit="lastForm = 'ödeme formu geçerli'" />
+      </div>
+      <BaseButton variant="secondary" @click="ui.openLogin('/dev/components')">
+        Giriş penceresini aç
+      </BaseButton>
+      <h3>Hesap alanı</h3>
+      <p class="text-sm text-muted">
+        Profil ve adres defteri giriş yapılmışken Firestore'a yazar; giriş yoksa uyarı gösterir.
+      </p>
+      <ReviewForm class="max-w-xl" @submit="lastForm = `yorum: ${$event.rating} yıldız`" />
+      <!-- Oturuma bağlı bölümler hidrasyon uyuşmazlığı olmasın diye yalnızca tarayıcıda çizilir. -->
+      <ClientOnly>
+        <ProfileForm class="max-w-xl" />
+        <AddressBook />
+        <ProductReviews :product="{ slug: 'ornek', name: 'Örnek Ürün' }" />
+      </ClientOnly>
+      <h3>İletişim formu</h3>
+      <ContactForm class="max-w-2xl" />
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl">Template'ler</h2>
+      <p class="text-sm text-muted">
+        Layout'lar (default, auth, checkout, account) sayfaları sarar. Bilgilendirme sayfa iskeleti
+        aşağıda; gerçek örneği
+        <NuxtLink to="/hakkimizda" class="underline">Hakkımızda</NuxtLink> sayfası.
+      </p>
+      <div class="border-2 border-dashed border-mist">
+        <InfoPageShell title="İskelet başlığı" intro="Kısa açıklama" :links="infoNavigation">
+          <h2>Ara başlık</h2>
+          <p>Sayfa metni slot ile gelir.</p>
+        </InfoPageShell>
+      </div>
     </section>
   </div>
 </template>
