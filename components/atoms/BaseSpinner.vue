@@ -3,7 +3,7 @@ const { label = 'Yükleniyor' } = defineProps<{ label?: string }>()
 </script>
 
 <template>
-  <span role="status" class="inline-block text-primary">
+  <span role="status" class="inline-block text-ink">
     <svg
       viewBox="0 0 24 24"
       class="size-8 animate-spin"

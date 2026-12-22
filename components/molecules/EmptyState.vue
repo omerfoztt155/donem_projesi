@@ -6,7 +6,7 @@ defineProps<{ icon: IconName; title: string; text: string }>()
 
 <template>
   <div class="py-16 text-center">
-    <BaseIcon :name="icon" class="mx-auto size-14 text-primary" />
+    <BaseIcon :name="icon" class="mx-auto size-14 text-ink" />
     <h2 class="mt-4 text-xl">{{ title }}</h2>
     <p class="mt-1 mb-6 text-muted">{{ text }}</p>
     <slot />

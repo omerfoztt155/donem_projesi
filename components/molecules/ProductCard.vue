@@ -30,7 +30,7 @@ const productLink = computed(() => ({
 
     <button
       type="button"
-      class="absolute top-1.5 right-1.5 z-10 p-2.5 text-primary hover:text-accent-dark"
+      class="absolute top-1.5 right-1.5 z-10 p-2.5 text-ink hover:text-accent-dark"
       :aria-label="`${productTitle(product)}: favorilere ekle`"
       :aria-pressed="favorite"
       @click="emit('toggle-favorite')"

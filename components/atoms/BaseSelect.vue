@@ -11,7 +11,7 @@ const { disabled = false } = defineProps<{
   <select
     v-model="model"
     :disabled="disabled"
-    class="min-h-11 border-2 border-primary bg-panel px-3 disabled:cursor-not-allowed disabled:bg-mist disabled:text-muted"
+    class="min-h-11 border-2 border-ink bg-panel px-3 disabled:cursor-not-allowed disabled:bg-mist disabled:text-muted"
   >
     <option v-for="option in options" :key="option.value" :value="option.value">
       {{ option.label }}

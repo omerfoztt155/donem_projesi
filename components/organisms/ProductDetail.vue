@@ -30,7 +30,7 @@ const isFavorite = computed(() => favorites.slugs.includes(product.slug))
         <NuxtLink
           v-if="brand"
           :to="`/marka/${brand.slug}`"
-          class="font-semibold text-primary underline"
+          class="font-semibold text-ink underline"
         >
           {{ brand.name }}
         </NuxtLink>
@@ -60,7 +60,7 @@ const isFavorite = computed(() => favorites.slugs.includes(product.slug))
         </div>
         <button
           type="button"
-          class="border-2 border-primary p-2 text-primary hover:bg-mist"
+          class="border-2 border-primary p-2 text-ink hover:bg-mist"
           aria-label="Favorilere ekle"
           :aria-pressed="isFavorite"
           @click="favorites.toggle(product.slug)"

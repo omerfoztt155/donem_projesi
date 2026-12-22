@@ -20,7 +20,7 @@ const { description = '', link = '' } = defineProps<{
         v-if="link"
         :to="link"
         :aria-label="`${title}: tümünü gör`"
-        class="shrink-0 font-semibold underline hover:text-primary"
+        class="shrink-0 font-semibold underline hover:text-muted"
       >
         Tümünü gör
       </NuxtLink>

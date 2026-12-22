@@ -24,7 +24,7 @@ function onInput(event: Event) {
     :disabled="disabled"
     :aria-invalid="invalid || undefined"
     class="min-h-11 w-full min-w-0 border-2 bg-panel px-3 placeholder:text-muted disabled:cursor-not-allowed disabled:bg-mist disabled:text-muted"
-    :class="invalid ? 'border-danger' : 'border-primary'"
+    :class="invalid ? 'border-danger' : 'border-ink'"
     @input="onInput"
   />
 </template>

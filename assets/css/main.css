@@ -5,7 +5,7 @@
   /* Ana palet */
   --color-surface: #ffffff;
   --color-primary: #0b5394;
-  --color-ink: #233d4d;
+  --color-ink: #111111;
   --color-accent: #000000;
 
   /* Ana paletten türetilen tonlar */
@@ -14,7 +14,7 @@
   --color-on-accent: #ffffff;
   --color-panel: #f6f9fc;
   --color-mist: #e3edf6;
-  --color-muted: #4d6470;
+  --color-muted: #5c5c5c;
   --color-danger: #b3261e;
 
   /* Uzun metin ve düğmeler Arial, başlık ve ürün adları italik serif */
@@ -78,4 +78,27 @@
 
 @utility page-container {
   @apply mx-auto w-full max-w-7xl px-4 md:px-6;
+}
+
+/* Bilgilendirme sayfalarının metin düzeni (InfoPageShell) */
+@layer components {
+  .info-prose h2 {
+    @apply title mt-10 mb-3 text-2xl first:mt-0;
+  }
+  .info-prose p {
+    @apply mb-4 leading-relaxed;
+  }
+  .info-prose ul,
+  .info-prose ol {
+    @apply mb-4 space-y-2 pl-6 leading-relaxed;
+  }
+  .info-prose ul {
+    @apply list-disc;
+  }
+  .info-prose ol {
+    @apply list-decimal;
+  }
+  .info-prose a {
+    @apply font-bold text-ink underline;
+  }
 }
