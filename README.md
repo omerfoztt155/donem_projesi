@@ -328,7 +328,7 @@ Herkese açık sayfalarda `useSeoMeta` ile başlık, açıklama ve Open Graph et
 | Render dağılımı            | SSR 6, SSG 4, CSR 2 | SSR 9, SSG 6, CSR 12                                                             |
 | Tip / arayüz               | 12                  | 63                                                                               |
 | Doğrulanan form            | 4                   | 8 (giriş, kayıt, şifre sıfırlama, iletişim, adres, ödeme, profil, yorum)         |
-| Commit                     | 50                  | 58 ve üzeri                                                                      |
+| Commit                     | 50                  | 69                                                                      |
 
 ## Bilinen sınırlar
 

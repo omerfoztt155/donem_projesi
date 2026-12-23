@@ -165,7 +165,7 @@ Projede kullanılan yapay zeka araçları, önemli istemler, ajanın hataları v
 - **Gelen:** README'ye Mermaid mimari diyagramı, ekran görüntüleri ve ders gereksinimleri tablosu eklendi. Ajan gereksinim belgesini kodla karşılaştırırken bazı asgari sayıların karşılanmadığını açıkça raporladı (layout, atom, composable, middleware, Firebase koleksiyonu, SSG, form sayısı ve bazı zorunlu sayfalar). AGENTS.md'ye komutlar, klasör haritası, katman örnekleri, Firebase kuralları ve "öğrenilen dersler" bölümü eklendi.
 - **Değiştirdiğim:** Kayıtlardaki "Değiştirdiğim" satırlarını ve kapanış özetini kendim düzenledim.
 - **Kontrol:** Belgelerdeki sayılar koddan sayılarak doğrulandı; lint ve format kontrolü.
-- **Commit:** (bu fazın commit'leri)
+- **Commit:** 1d72e83 … 0d4f882
 
 ## Kapanış özeti
 
